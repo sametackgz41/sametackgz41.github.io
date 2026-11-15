@@ -1,0 +1,10 @@
+name = "site-editor-auth"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+workers_dev = false
+routes = [{ pattern = "auth.abdulsametacikgoz.com", custom_domain = true }]
+
+[vars]
+GITHUB_CLIENT_ID = "Iv23liKsq4wbtPWzdKI2"
+ALLOWED_USER = "sametackgz41"
+SITE_ORIGIN = "https://abdulsametacikgoz.com"

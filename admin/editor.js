@@ -1,12 +1,12 @@
 // Live editor for abdulsametacikgoz.com — loaded only when the page is opened with ?edit.
 // Click a text on the page to change it; lists (projects, toolkit, contact) are edited in the side panel.
-// "Kaydet" writes content/*.json to GitHub with the owner's own GitHub key; GitHub Pages then republishes.
+// "Kaydet" writes content/*.json to GitHub after the owner signs in with GitHub; GitHub Pages then republishes.
 (function () {
   'use strict';
   var REPO = 'sametackgz41/sametackgz41.github.io', BRANCH = 'main';
   var API = 'https://api.github.com/repos/' + REPO + '/contents/';
   var FILES = ['texts', 'projects', 'toolkit', 'contact'];
-  var KEY_STORE = 'site-editor-key';
+  var KEY_STORE = 'site-editor-session', AUTH_ORIGIN = 'https://auth.abdulsametacikgoz.com';
   var SITE = window.SITE, root = document.documentElement;
   var shas = {}, dirty = {}, uploads = {}, token = '', canSave = false;
 
@@ -29,9 +29,14 @@
     o[last] = v;
   };
   var store = {
-    get: function () { try { return localStorage.getItem(KEY_STORE) || sessionStorage.getItem(KEY_STORE) || ''; } catch (e) { return ''; } },
-    set: function (v, remember) { try { (remember ? localStorage : sessionStorage).setItem(KEY_STORE, v); } catch (e) {} },
-    clear: function () { try { localStorage.removeItem(KEY_STORE); sessionStorage.removeItem(KEY_STORE); } catch (e) {} }
+    // This tab only (sessionStorage), and dropped once GitHub's expiry time has passed.
+    get: function () {
+      try { var s = JSON.parse(sessionStorage.getItem(KEY_STORE) || 'null'); return s && s.exp > Date.now() ? s.token : ''; } catch (e) { return ''; }
+    },
+    set: function (v, expiresIn) {
+      try { sessionStorage.setItem(KEY_STORE, JSON.stringify({ token: v, exp: Date.now() + ((expiresIn || 28800) - 60) * 1000 })); } catch (e) {}
+    },
+    clear: function () { try { sessionStorage.removeItem(KEY_STORE); } catch (e) {} }
   };
   var b64encode = function (str) {
     var bytes = new TextEncoder().encode(str), bin = '';
@@ -237,54 +242,71 @@
     } }));
   }
 
-  // ---------- GitHub key ----------
+  // ---------- GitHub sign-in ----------
+  // A popup goes through auth.abdulsametacikgoz.com (see auth-worker/) to GitHub's own sign-in page and sends back a
+  // short-lived token (8 h) for the GitHub App that can only touch this repository. It is kept for this tab only.
   var modal = h('div', { class: 'ed-modal', hidden: '' });
   document.body.appendChild(modal);
-  function askKey(msg) {
+  var pendingLogin = null;
+  addEventListener('message', function (e) {
+    if (e.origin !== AUTH_ORIGIN || !e.data || e.data.type !== 'site-editor-auth' || !pendingLogin) return;
+    var p = pendingLogin; pendingLogin = null;
+    if (e.data.error) p.reject(new Error(e.data.error)); else p.resolve(e.data);
+  });
+  function signIn() {
+    return new Promise(function (resolve, reject) {
+      var w = 600, hgt = 720, left = Math.max(0, (screen.width - w) / 2), top = Math.max(0, (screen.height - hgt) / 2);
+      var pop = open(AUTH_ORIGIN + '/login', 'site-editor-auth', 'width=' + w + ',height=' + hgt + ',left=' + left + ',top=' + top);
+      if (!pop) { reject(new Error('Açılır pencere engellendi. Tarayıcının adres çubuğundan bu siteye izin ver.')); return; }
+      pendingLogin = { resolve: resolve, reject: reject };
+      var watch = setInterval(function () {
+        if (pop.closed) { clearInterval(watch); if (pendingLogin) { pendingLogin = null; reject(new Error('Giriş penceresi kapatıldı.')); } }
+      }, 500);
+    });
+  }
+  function askLogin(msg) {
     modal.innerHTML = '';
-    var input = h('input', { type: 'password', placeholder: 'github_pat_…', autocomplete: 'off', spellcheck: 'false' });
-    var remember = h('input', { type: 'checkbox', style: 'width:auto;margin-right:6px' });
     var err = h('div', { class: 'ed-err', text: msg || '' });
-    var go = function () {
-      var v = input.value.trim(); if (!v) { err.textContent = 'Anahtarı yapıştır.'; return; }
-      err.textContent = 'Kontrol ediliyor…';
-      connect(v).then(function () { store.set(v, remember.checked); modal.hidden = true; }, function (e) { err.textContent = e.message; });
-    };
-    input.addEventListener('keydown', function (e) { if (e.key === 'Enter') go(); });
+    var btn = h('button', { class: 'ed-btn ed-main', text: 'GitHub ile giriş yap', onclick: function () {
+      btn.disabled = true; err.textContent = 'GitHub penceresi açıldı…';
+      signIn().then(function (r) {
+        err.textContent = 'Kontrol ediliyor…';
+        return connect(r.token, Object.keys(dirty).length > 0).then(function () {
+          store.set(r.token, r.expires_in); modal.hidden = true;
+        });
+      }).catch(function (e) { err.textContent = e.message; }).then(function () { btn.disabled = false; });
+    } });
     modal.appendChild(h('div', { class: 'ed-card', role: 'dialog', 'aria-modal': 'true' }, [
-      h('h3', { text: 'Kaydetmek için GitHub anahtarı' }),
-      h('p', { text: 'Bir kere yapılır. Anahtar yalnızca bu tarayıcıda durur ve sadece bu sitenin dosyalarını değiştirebilir.' }),
-      h('ol', {}, [
-        h('li', {}, [h('a', { href: 'https://github.com/settings/personal-access-tokens/new', target: '_blank', rel: 'noopener', text: 'Bu sayfayı aç' }), ' (GitHub → Fine-grained token).']),
-        h('li', { text: 'Token name: site-editor · Expiration: 90 gün.' }),
-        h('li', { text: 'Repository access: Only select repositories → sametackgz41.github.io' }),
-        h('li', { text: 'Permissions → Repository permissions → Contents: Read and write.' }),
-        h('li', { text: 'Generate token de, çıkan kodu kopyalayıp aşağı yapıştır.' })
-      ]),
-      input,
-      h('label', { style: 'display:flex;align-items:center;margin-top:10px;font-size:.88rem' }, [remember, 'Bu cihazda hatırla (ortak bilgisayarda işaretleme)']),
+      h('h3', { text: 'Kaydetmek için giriş yap' }),
+      h('p', { text: 'GitHub hesabınla giriş yaparsın; giriş birkaç saat sonra kendiliğinden kapanır. Siteyi yalnızca sen düzenleyebilirsin.' }),
       err,
       h('div', { class: 'ed-row' }, [
         h('button', { class: 'ed-btn', text: 'Kaydetmeden dene', onclick: function () { modal.hidden = true; updateBar(); } }),
-        h('button', { class: 'ed-btn ed-main', text: 'Bağlan', onclick: go })
+        btn
       ])
     ]));
-    modal.hidden = false; setTimeout(function () { input.focus(); }, 50);
+    modal.hidden = false; setTimeout(function () { btn.focus(); }, 50);
   }
 
-  // Checks the key, then loads the newest content straight from GitHub (the live site can lag a minute behind).
-  function connect(key) {
+  // Checks access, then loads the newest content straight from GitHub (the live site can lag a minute behind).
+  // When signing in again in the middle of editing, unsaved edits are kept and only the file versions are refreshed.
+  function connect(key, keepEdits) {
     token = key;
     return gh('https://api.github.com/repos/' + REPO).then(function (repo) {
-      if (!repo.permissions || !repo.permissions.push) throw new Error('Bu anahtarın siteye yazma izni yok. "Contents: Read and write" seçili mi?');
+      if (!repo.permissions || !repo.permissions.push) throw new Error('Bu hesabın siteye yazma izni yok.');
       return Promise.all(FILES.map(function (f) {
-        return gh('content/' + f + '.json?ref=' + BRANCH).then(function (j) { shas[f] = j.sha; SITE.data[f] = JSON.parse(b64decode(j.content)); });
+        return gh('content/' + f + '.json?ref=' + BRANCH).then(function (j) {
+          shas[f] = j.sha;
+          if (!keepEdits) SITE.data[f] = JSON.parse(b64decode(j.content));
+        });
       }));
     }).then(function () {
-      canSave = true; dirty = {}; SITE.render(); updateBar(); toast('Bağlandı. En güncel içerik yüklendi.');
+      canSave = true;
+      if (!keepEdits) { dirty = {}; SITE.render(); }
+      updateBar(); toast(keepEdits ? 'Giriş yapıldı. Değişikliklerin duruyor.' : 'Giriş yapıldı. En güncel içerik yüklendi.');
     }, function (e) {
       token = ''; canSave = false;
-      throw new Error(e.status === 401 ? 'Anahtar geçersiz ya da süresi dolmuş.' : e.status === 404 ? 'Anahtar bu depoyu göremiyor. Depo seçimini kontrol et.' : 'Bağlanılamadı: ' + e.message);
+      throw new Error(e.status === 401 ? 'Giriş geçersiz ya da süresi dolmuş, tekrar giriş yap.' : e.status === 404 ? 'Bu hesap siteyi göremiyor. GitHub uygulaması bu depoya kurulu mu?' : 'Bağlanılamadı: ' + e.message);
     });
   }
 
@@ -292,7 +314,7 @@
   function save() {
     var files = Object.keys(dirty);
     if (!files.length) return;
-    if (!canSave) { askKey(); return; }
+    if (!canSave) { askLogin(); return; }
     var btn = $('#edSave'); btn.disabled = true; btn.textContent = 'Kaydediliyor…';
     var used = Object.keys(uploads).filter(function (p) { return JSON.stringify(SITE.data).indexOf(p) !== -1; });
     var chain = Promise.resolve();
@@ -317,8 +339,8 @@
     }, function (e) {
       toast(e.status === 409 || e.status === 422
         ? 'Dosya bu arada başka yerden değişmiş. Sayfayı yenileyip tekrar dene (yazdıkların silinir, önce kopyala).'
-        : e.status === 401 ? 'Anahtarın süresi dolmuş; yenisini gir.' : 'Kaydedilemedi: ' + e.message, 9000);
-      if (e.status === 401) { store.clear(); canSave = false; askKey('Anahtarın süresi dolmuş, yenisini yapıştır.'); }
+        : e.status === 401 ? 'Girişin süresi dolmuş; tekrar giriş yapınca değişikliklerin korunur.' : 'Kaydedilemedi: ' + e.message, 9000);
+      if (e.status === 401) { store.clear(); canSave = false; askLogin('Girişin süresi dolmuş. Tekrar giriş yap, sonra Kaydet\'e bas.'); }
     }).then(function () { btn.disabled = false; updateBar(); });
   }
 
@@ -330,9 +352,9 @@
     bar.innerHTML = '';
     bar.appendChild(h('span', {}, [h('b', { text: '✎ Düzenleme modu' }), h('span', { class: 'ed-hint', text: ' · ' + (lang() === 'tr' ? 'Türkçe' : 'English') + ' yazıları' })]));
     bar.appendChild(h('button', { class: 'ed-btn', text: 'Listeler', onclick: function () { panel.hidden = !panel.hidden; if (!panel.hidden) drawPanel(); updateBar(); } }));
-    bar.appendChild(h('button', { class: 'ed-btn', text: canSave ? 'Anahtar ✓' : 'Anahtar', title: canSave ? 'Anahtarı bu cihazdan sil' : 'GitHub anahtarı gir', onclick: function () {
-      if (canSave && confirm('Anahtar bu cihazdan silinsin mi?')) { store.clear(); token = ''; canSave = false; updateBar(); }
-      else if (!canSave) askKey();
+    bar.appendChild(h('button', { class: 'ed-btn', text: canSave ? 'Çıkış yap' : 'Giriş yap', title: canSave ? 'GitHub oturumunu bu sekmeden kapat' : 'GitHub ile giriş yap', onclick: function () {
+      if (canSave) { store.clear(); token = ''; canSave = false; updateBar(); toast('Oturum kapatıldı.'); }
+      else askLogin();
     } }));
     bar.appendChild(h('button', { class: 'ed-btn', text: 'Çık', onclick: function () {
       if (n && !confirm('Kaydedilmemiş değişiklikler silinecek. Çıkılsın mı?')) return;
@@ -355,6 +377,7 @@
   };
   waitForContent(0);
   var saved = store.get();
-  if (saved) connect(saved).catch(function (e) { store.clear(); askKey(e.message); });
-  else askKey();
+  try { localStorage.removeItem('site-editor-key'); } catch (e) {}   // key saved by the older, paste-a-key version
+  if (saved) connect(saved).catch(function (e) { store.clear(); askLogin(e.message); });
+  else askLogin();
 })();
