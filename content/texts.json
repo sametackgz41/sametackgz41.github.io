@@ -5,8 +5,8 @@
       "tr": "Hakkımda"
     },
     "nav_side": {
-      "en": "Side projects",
-      "tr": "Yan projeler"
+      "en": "Projects",
+      "tr": "Projeler"
     },
     "nav_contact": {
       "en": "Contact",
@@ -14,17 +14,9 @@
     }
   },
   "hero": {
-    "hero_hello": {
-      "en": "Hi, I'm",
-      "tr": "Merhaba, ben"
-    },
     "hero_lead": {
       "en": "I study Management Information Systems at **Bursa Uludağ University**. I'm into AI, and in my free time I build apps I actually want to use myself.",
       "tr": "**Bursa Uludağ Üniversitesi**'nde Yönetim Bilişim Sistemleri okuyorum. Yapay zekayla ilgileniyorum, boş zamanlarımda da kendi kullanmak isteyeceğim uygulamalar yapıyorum."
-    },
-    "hero_meta_uni": {
-      "en": "MIS · Bursa Uludağ University",
-      "tr": "YBS · Bursa Uludağ Üniversitesi"
     },
     "location": {
       "en": "Kocaeli, Türkiye",
@@ -34,16 +26,12 @@
       "en": "My projects",
       "tr": "Projelerim"
     },
-    "hero_cta_contact": {
-      "en": "Get in touch",
-      "tr": "Bana yaz"
+    "hero_cta_cv": {
+      "en": "Download CV",
+      "tr": "CV indir"
     }
   },
   "about": {
-    "about_tag": {
-      "en": "About",
-      "tr": "Hakkımda"
-    },
     "about_title": {
       "en": "A bit about me",
       "tr": "Kısaca ben"
@@ -56,21 +44,29 @@
       "en": "I like learning by building things. My biggest project so far is **Kinmichi**, a habit tracker for Android that I design and code on my own. It's free and open source.",
       "tr": "Bir şeyler yaparak öğrenmeyi seviyorum. Şimdiye kadarki en büyük projem **Kinmichi**: tasarımından koduna kadar tek başıma geliştirdiğim bir Android alışkanlık uygulaması. Ücretsiz ve açık kaynak."
     },
-    "fact_study_l": {
-      "en": "Studying",
-      "tr": "Bölüm"
+    "edu_title": {
+      "en": "Education",
+      "tr": "Eğitim"
     },
     "fact_study": {
       "en": "Management Information Systems",
       "tr": "Yönetim Bilişim Sistemleri"
     },
-    "fact_uni_l": {
-      "en": "University",
-      "tr": "Üniversite"
-    },
     "fact_uni": {
       "en": "Bursa Uludağ University",
       "tr": "Bursa Uludağ Üniversitesi"
+    },
+    "fact_year": {
+      "en": "2nd year · expected graduation 2029",
+      "tr": "2. sınıf · tahmini mezuniyet 2029"
+    },
+    "lang_title": {
+      "en": "Languages",
+      "tr": "Diller"
+    },
+    "fact_langs": {
+      "en": "Turkish (native) · German (A2+) · English (A2)",
+      "tr": "Türkçe (ana dil) · Almanca (A2+) · İngilizce (A2)"
     },
     "fact_int_l": {
       "en": "Interested in",
@@ -86,14 +82,6 @@
     }
   },
   "kinmichi": {
-    "feat_tag": {
-      "en": "Featured project",
-      "tr": "Öne çıkan proje"
-    },
-    "feat_title": {
-      "en": "What I'm working on",
-      "tr": "Üzerinde çalıştığım proje"
-    },
     "k_kanji": {
       "en": "金道 · the golden path",
       "tr": "金道 · altın yol"
@@ -194,17 +182,9 @@
     }
   },
   "sections": {
-    "side_tag": {
-      "en": "Side projects",
-      "tr": "Yan projeler"
-    },
     "side_title": {
       "en": "Smaller projects",
       "tr": "Küçük projeler"
-    },
-    "tool_tag": {
-      "en": "Toolkit",
-      "tr": "Araçlar"
     },
     "tool_title": {
       "en": "Tools I use",
@@ -212,17 +192,13 @@
     }
   },
   "contact": {
-    "c_tag": {
-      "en": "Contact",
-      "tr": "İletişim"
-    },
     "c_title": {
       "en": "Get in touch",
       "tr": "Tanışalım"
     },
     "c_lead": {
-      "en": "I'm open to internships and joint projects, and always up for a chat about tech. Email is the quickest way to reach me.",
-      "tr": "Staja ve ortak projelere açığım, teknoloji üzerine sohbet etmeyi de severim. Bana en hızlı e-postayla ulaşırsın."
+      "en": "I'm looking for an internship where I can learn and improve, in my final year or earlier. I'm also open to joint projects and always up for a chat about tech. Email is the quickest way to reach me.",
+      "tr": "Kendimi geliştirebileceğim bir staj arıyorum; son sınıfta ya da daha önce başlayabilirim. Ortak projelere de açığım, teknoloji üzerine sohbet etmeyi severim. Bana en hızlı e-postayla ulaşırsın."
     },
     "c_email": {
       "en": "Email me",

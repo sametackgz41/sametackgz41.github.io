@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>
-  // Runs before paint: theme (no flash), language, and whether scroll animations are on.
+  // Runs before paint: theme (no flash), language, and a flag that scripts are on.
   (function () {
     var r = document.documentElement; r.classList.add('js');
     try {
@@ -34,8 +34,7 @@
     "https://github.com/sametackgz41",
     "https://www.instagram.com/41samet49/",
     "https://x.com/sametacikgoz41",
-    "https://www.threads.net/@41samet49",
-    "https://www.tiktok.com/@sametackgz4"
+    "https://www.threads.net/@41samet49"
   ]
 }
 </script>
@@ -45,357 +44,245 @@
 <meta property="og:description" content="Management Information Systems student at Bursa Uludağ University. Builder of Kinmichi.">
 <meta property="og:image" content="https://abdulsametacikgoz.com/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0e1014" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#f4efe5" media="(prefers-color-scheme: light)">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230e1014'/%3E%3Cg color='%23d4ad57'%3E%3Cpath d='M48.7 12.1A26 26 0 1 0 57.6 27.5' fill='none' stroke='currentColor' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='55' cy='19.6' r='2.9' fill='currentColor'/%3E%3CclipPath id='c'%3E%3Crect width='64' height='43.5'/%3E%3C/clipPath%3E%3Cg clip-path='url(%23c)' fill='none' stroke='currentColor' stroke-width='3.3' stroke-miterlimit='10'%3E%3Cpath d='M15.6 46 25 22l9.4 24M29.6 46 39 22l9.4 24M19.7 35.5h10.6M33.7 35.5h10.6'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E">
+<meta name="theme-color" content="#14171c" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231a1f29'/%3E%3Cg color='%23ffffff'%3E%3Cpath d='M48.7 12.1A26 26 0 1 0 57.6 27.5' fill='none' stroke='currentColor' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='55' cy='19.6' r='2.9' fill='currentColor'/%3E%3CclipPath id='c'%3E%3Crect width='64' height='43.5'/%3E%3C/clipPath%3E%3Cg clip-path='url(%23c)' fill='none' stroke='currentColor' stroke-width='3.3' stroke-miterlimit='10'%3E%3Cpath d='M15.6 46 25 22l9.4 24M29.6 46 39 22l9.4 24M19.7 35.5h10.6M33.7 35.5h10.6'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <style>
   :root {
-    --bg: #f4efe5;
-    --bg-2: #ebe4d6;
-    --card: #fbf8f2;
-    --text: #1b1e25;
-    --muted: #686c75;
-    --line: #ddd4c3;
-    --accent: #7d5f19;
-    --accent-soft: rgba(168,130,44,.14);
-    --shadow: 0 1px 2px rgba(30,25,15,.05), 0 12px 32px -12px rgba(30,25,15,.18);
+    --bg: #ffffff; --bg-2: #f3f5f7; --card: #ffffff; --text: #1a1f29; --muted: #5a6272; --line: #dfe3e8;
+    --accent: #1d4f91; --accent-soft: rgba(29,79,145,.1); --shadow: 0 16px 40px -14px rgba(20,28,45,.28);
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-      --bg: #0e1014; --bg-2: #14171d; --card: #171a21; --text: #ece8df; --muted: #9a9ea8;
-      --line: #262a33; --accent: #d4ad57; --accent-soft: rgba(212,173,87,.12);
-      --shadow: 0 1px 2px rgba(0,0,0,.4), 0 16px 40px -16px rgba(0,0,0,.6);
+      --bg: #14171c; --bg-2: #1c2027; --card: #1c2027; --text: #e9ecf0; --muted: #a2aab7; --line: #2d333d;
+      --accent: #8db8f0; --accent-soft: rgba(141,184,240,.14); --shadow: 0 16px 40px -14px rgba(0,0,0,.7);
     }
   }
   :root[data-theme="dark"] {
-    --bg: #0e1014; --bg-2: #14171d; --card: #171a21; --text: #ece8df; --muted: #9a9ea8;
-    --line: #262a33; --accent: #d4ad57; --accent-soft: rgba(212,173,87,.12);
-    --shadow: 0 1px 2px rgba(0,0,0,.4), 0 16px 40px -16px rgba(0,0,0,.6);
+    --bg: #14171c; --bg-2: #1c2027; --card: #1c2027; --text: #e9ecf0; --muted: #a2aab7; --line: #2d333d;
+    --accent: #8db8f0; --accent-soft: rgba(141,184,240,.14); --shadow: 0 16px 40px -14px rgba(0,0,0,.7);
   }
-
   * { box-sizing: border-box; margin: 0; }
   html { scroll-behavior: smooth; }
-  section, header { scroll-margin-top: 72px; }
-  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  body {
-    font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
-    background: var(--bg); color: var(--text); line-height: 1.6;
-    -webkit-font-smoothing: antialiased; overflow-x: hidden;
-  }
-  a { color: inherit; }
+  body { background: var(--bg); color: var(--text); font: 400 1.04rem/1.6 Onest, system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
   img { display: block; max-width: 100%; height: auto; }
-  .wrap { width: 100%; max-width: 1040px; margin: 0 auto; padding: 0 20px; }
-  .serif { font-family: Fraunces, Georgia, serif; font-optical-sizing: auto; }
+  a { color: inherit; text-decoration: none; }
+  ul { list-style: none; padding: 0; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 32px; }
+  .muted { color: var(--muted); }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  section { padding-bottom: 88px; }
+  h2 { font-size: clamp(1.7rem, 3vw, 2.2rem); font-weight: 700; letter-spacing: -.03em; line-height: 1.15; }
+  h3 { font-size: 1.25rem; font-weight: 600; letter-spacing: -.015em; line-height: 1.35; }
 
-  /* Nav */
-  nav {
-    position: sticky; top: 0; z-index: 10;
-    backdrop-filter: saturate(1.4) blur(12px); -webkit-backdrop-filter: saturate(1.4) blur(12px);
-    background: color-mix(in srgb, var(--bg) 78%, transparent);
-    border-bottom: 1px solid transparent; transition: border-color .2s;
-  }
-  nav.scrolled { border-bottom-color: var(--line); }
-  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 8px; }
-  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 600; letter-spacing: -.01em; }
-  .brand svg { width: 30px; height: 30px; flex: none; color: var(--accent); }
-  .nav-links { display: flex; align-items: center; gap: 2px; }
-  .nav-links a {
-    text-decoration: none; color: var(--muted); font-size: .92rem;
-    padding: 8px 12px; border-radius: 999px; transition: color .15s, background .15s; white-space: nowrap;
-  }
-  .nav-links a:hover { color: var(--text); background: var(--accent-soft); }
-  .icon-btn {
-    height: 44px; min-width: 44px; padding: 0 10px; border-radius: 999px; border: 1px solid var(--line);
-    background: transparent; color: var(--text); cursor: pointer; margin-left: 6px;
-    display: grid; place-items: center; font: 600 .82rem Inter, sans-serif; letter-spacing: .04em;
-  }
-  .icon-btn:hover { border-color: var(--accent); }
-  @media (max-width: 760px) { .nav-links a.hide-md { display: none; } }
-  @media (max-width: 480px) { .nav-links a.hide-sm { display: none; } .brand span { display: none; } }
+  .btns { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 20px; border: 1px solid var(--line); border-radius: 10px; background: none; font-weight: 600; user-select: none; transition: border-color .15s, background .15s; }
+  .btn:hover { border-color: var(--text); }
+  .btn.main { background: var(--text); border-color: var(--text); color: var(--bg); }
+  .btn.main:hover { background: var(--accent); border-color: var(--accent); }
 
-  /* Hero */
-  .hero { position: relative; padding: 72px 0 88px; overflow: hidden; overflow: clip; }
-  .enso { position: absolute; right: -120px; top: -40px; width: 560px; height: 560px; opacity: .5; pointer-events: none; z-index: 0; }
-  @media (max-width: 760px) { .enso { width: 380px; height: 380px; right: -170px; top: 0; opacity: .35; } }
-  .hero-inner { position: relative; z-index: 1; display: grid; grid-template-columns: auto 1fr; gap: 36px; align-items: center; }
-  @media (max-width: 760px) { .hero-inner { grid-template-columns: 1fr; gap: 24px; } }
-  .avatar { width: 160px; height: 192px; border-radius: 24px; object-fit: cover; object-position: 50% 30%; border: 1px solid var(--line); box-shadow: var(--shadow); }
-  @media (max-width: 760px) { .avatar { width: 120px; height: 144px; border-radius: 20px; } }
-  .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: .8rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
-  .eyebrow::before { content: ""; width: 22px; height: 1px; background: currentColor; }
-  h1 { font-size: clamp(2.4rem, 6vw, 4rem); line-height: 1.05; letter-spacing: -.02em; margin: 14px 0 16px; font-weight: 600; }
-  .lead { font-size: clamp(1.05rem, 2vw, 1.2rem); color: var(--muted); max-width: 34em; }
+  [data-part][hidden] { display: none; }   /* sections switched off in the live editor */
+
+  /* Menu */
+  nav { display: flex; justify-content: space-between; align-items: center; padding-top: 20px; padding-bottom: 20px; }
+  .brand { display: flex; align-items: center; gap: 10px; min-height: 48px; font-weight: 600; }
+  .brand svg { width: 32px; height: 32px; }
+  .nav-links { display: flex; align-items: center; }
+  .nav-links a { padding: 12px 14px; color: var(--muted); font-weight: 500; }
+  .nav-links a:hover { color: var(--text); }
+  .icon-btn { width: 48px; height: 48px; display: grid; place-items: center; border: 0; border-radius: 10px; background: none; font-weight: 600; }
+  .icon-btn:hover { background: var(--bg-2); }
+  /* Theme button: one drawing that turns from sun into moon */
+  #themeBtn svg { width: 22px; height: 22px; transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+  #themeBtn .rays { stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; transform-origin: center; transition: transform .4s, opacity .3s; }
+  #themeBtn .bite { transition: transform .45s cubic-bezier(.2,.8,.2,1); transform: translate(12px,-12px); }
+  #themeBtn .disc { transform-origin: center; transition: transform .45s cubic-bezier(.2,.8,.2,1); }
+  #themeBtn[data-shows="moon"] svg { transform: rotate(-20deg); }
+  #themeBtn[data-shows="moon"] .rays { transform: scale(.3); opacity: 0; }
+  #themeBtn[data-shows="moon"] .bite { transform: none; }
+  #themeBtn[data-shows="moon"] .disc { transform: scale(1.75); }
+
+  /* Intro */
+  .hero { display: grid; grid-template-columns: 1fr 300px; gap: 72px; align-items: center; padding-top: 56px; padding-bottom: 80px; }
+  .hero h1 { font-size: clamp(2.6rem, 6vw, 4.5rem); line-height: 1.02; font-weight: 700; letter-spacing: -.04em; }
+  .lead { font-size: 1.24rem; color: var(--muted); max-width: 34em; margin: 22px 0 28px; }
   .lead strong { color: var(--text); font-weight: 600; }
-  .meta { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 18px; color: var(--muted); font-size: .92rem; }
-  .meta i { color: var(--accent); margin-right: 6px; }
-  .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-  .btn {
-    display: inline-flex; align-items: center; gap: 10px; padding: 12px 20px; border-radius: 999px;
-    font-weight: 600; font-size: .95rem; text-decoration: none; border: 1px solid var(--line);
-    background: var(--card); color: var(--text); cursor: pointer; transition: transform .15s, border-color .15s, background .15s;
-  }
-  .btn:hover { transform: translateY(-2px); border-color: var(--accent); }
-  .btn.primary { background: var(--text); color: var(--bg); border-color: var(--text); }
-  .btn.primary:hover { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+  .hero img { width: 300px; height: 340px; object-fit: cover; object-position: 52% 30%; border-radius: 14px; }
 
-  /* Sections */
-  section { padding: 72px 0; }
-  .section-head { margin-bottom: 36px; }
-  .section-head h2 { font-size: clamp(1.8rem, 4vw, 2.4rem); line-height: 1.15; letter-spacing: -.015em; margin-top: 10px; font-weight: 600; }
-  .section-head p { color: var(--muted); margin-top: 10px; max-width: 38em; }
-  .alt { background: var(--bg-2); }
+  /* Kinmichi */
+  .kin { display: grid; grid-template-columns: 1fr 1.05fr; gap: 56px; align-items: center; }
+  .kin .kanji { color: var(--muted); font-weight: 500; }
+  .kin .desc { color: var(--muted); margin: 12px 0 18px; }
+  .highlights { border-top: 1px solid var(--line); }
+  .highlights li { padding: 10px 0; border-bottom: 1px solid var(--line); font-size: .98rem; }
+  .stack { margin: 14px 0 20px; font-size: .92rem; font-weight: 500; }
+  .stack span:not(:last-child)::after { content: ", "; }
+  .phones { background: var(--bg-2); border-radius: 18px; height: 350px; overflow: hidden; display: flex; justify-content: center; gap: 22px; padding: 48px 28px 0; }
+  .phones img { width: 44%; height: max-content; border-radius: 18px; border: 1px solid var(--line); }
+  .phones img:last-child { margin-top: 52px; }
 
-  /* About */
-  .about { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 48px; align-items: start; }
-  @media (max-width: 760px) { .about { grid-template-columns: 1fr; gap: 28px; } }
-  .about p { font-size: 1.08rem; color: var(--muted); margin-bottom: 16px; }
-  .about p strong { color: var(--text); font-weight: 600; }
-  .facts { display: grid; gap: 12px; }
-  .fact { display: flex; gap: 14px; align-items: center; padding: 16px 18px; border-radius: 16px; background: var(--card); border: 1px solid var(--line); }
-  .fact i { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); flex: none; }
-  .fact small { display: block; color: var(--muted); font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; }
-  .fact span { font-weight: 500; }
-
-  /* Featured: Kinmichi */
-  .feature {
-    display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 40px; align-items: center;
-    padding: 40px; border-radius: 28px; background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow); overflow: hidden;
-  }
-  @media (max-width: 860px) { .feature { grid-template-columns: minmax(0, 1fr); padding: 24px; gap: 28px; } }
-  .project-title { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
-  .project-title img { width: 56px; height: 56px; border-radius: 15px; }
-  .feature h3 { font-size: 2rem; line-height: 1.1; font-weight: 600; }
-  .kanji { color: var(--accent); font-size: .95rem; font-weight: 500; }
-  .feature p.desc { color: var(--muted); margin: 14px 0 18px; font-size: 1.04rem; }
-  .highlights { list-style: none; padding: 0; margin: 0 0 20px; display: grid; gap: 10px; }
-  .highlights li { display: flex; gap: 12px; color: var(--muted); font-size: .96rem; }
-  .highlights i { color: var(--accent); margin-top: 4px; width: 20px; text-align: center; flex: none; }
-  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
-  .tags span { font-size: .78rem; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
-  .links { display: flex; flex-wrap: wrap; gap: 10px; }
-  .links .btn { padding: 10px 16px; font-size: .9rem; }
-
-  .phones { position: relative; display: flex; justify-content: center; align-items: center; min-height: 380px; }
-  .phone { width: 230px; aspect-ratio: 900 / 1336; border-radius: 30px; padding: 8px; background: #0b0c0f; box-shadow: 0 30px 60px -20px rgba(0,0,0,.45); }
-  .phone img { width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 24px; background: #1a1c22; }
-  .phone.back { transform: rotate(-6deg) translate(26px, 20px); z-index: 0; }
-  .phone.front { transform: rotate(4deg) translate(-26px, -6px); z-index: 1; }
-  @media (max-width: 480px) { .phone { width: min(165px, 40vw); flex: none; } .phones { min-height: 0; padding: 12px 0 18px; } }
-
-  /* Gallery */
-  .gallery-head { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin: 40px 0 16px; }
-  .gallery-head h4 { font-size: 1.1rem; font-weight: 600; }
+  .gallery-head { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding-top: 56px; }
   .gallery-nav { display: flex; gap: 8px; }
-  .gallery-nav button { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); color: var(--text); cursor: pointer; }
-  .gallery-nav button:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+  .gallery-nav button { width: 48px; height: 48px; border: 1px solid var(--line); border-radius: 10px; background: none; transition: border-color .15s; }
+  .gallery-nav button:hover:not(:disabled) { border-color: var(--text); }
   .gallery-nav button:disabled { opacity: .35; cursor: default; }
-  .gallery {
-    display: grid; grid-auto-flow: column; grid-auto-columns: minmax(240px, 300px); gap: 16px;
-    overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 4px 14px; margin: 0 -4px;
-    scrollbar-width: thin; scrollbar-color: var(--line) transparent;
-  }
-  .shot { scroll-snap-align: start; margin: 0; border-radius: 20px; overflow: hidden; background: var(--card); border: 1px solid var(--line); }
-  .shot .frame { aspect-ratio: 620 / 560; overflow: hidden; background: var(--bg-2); }
-  .shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
-  .shot figcaption { padding: 14px 16px 16px; }
-  .shot b { display: block; font-weight: 600; font-size: .98rem; }
-  .shot span { color: var(--muted); font-size: .88rem; }
-  .more-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; color: var(--accent); font-weight: 600; text-decoration: none; }
-  .more-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .gallery { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x proximity; margin: 18px 0 14px; scrollbar-width: none; }
+  .gallery::-webkit-scrollbar { display: none; }
+  .shot { flex: 0 0 min(259px, 70vw); margin: 0; scroll-snap-align: start; }
+  .shot .frame { background: var(--bg-2); border: 1px solid var(--line); border-radius: 14px; aspect-ratio: 1 / 1; overflow: hidden; }
+  .shot .frame img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .shot figcaption { padding-top: 12px; color: var(--muted); font-size: .96rem; line-height: 1.5; }
+  .shot b { display: block; color: var(--text); font-weight: 600; font-size: 1.04rem; }
+  .more-link { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; color: var(--accent); font-weight: 600; }
+  .more-link:hover span { text-decoration: underline; text-underline-offset: 4px; }
 
-  /* Side projects */
-  .side-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-  @media (max-width: 860px) { .side-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 600px) { .side-grid { grid-template-columns: 1fr; } }
-  .side {
-    display: flex; flex-direction: column; border-radius: 22px; background: var(--card); border: 1px solid var(--line);
-    overflow: hidden; transition: transform .15s, border-color .15s;
-  }
-  .side:hover { transform: translateY(-3px); border-color: var(--accent); }
-  .side .thumb { aspect-ratio: 16 / 9; background: #eef0f3; overflow: hidden; border-bottom: 1px solid var(--line); }
-  .side .thumb img { width: 100%; height: 100%; object-fit: cover; object-position: center 40%; }
-  .side .thumb.icon { display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); font-size: 2.2rem; }
-  .side .body { padding: 20px; display: flex; flex-direction: column; flex: 1; }
-  .side h4 { font-size: 1.1rem; font-weight: 600; }
-  .side p { color: var(--muted); font-size: .93rem; margin: 8px 0 16px; flex: 1; }
-  .side .row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
-  .side small { color: var(--muted); font-size: .8rem; }
-  .side small i { color: var(--accent); margin-right: 6px; }
-  .side .side-links { display: flex; gap: 6px; }
-  .side .side-links a {
-    width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; text-decoration: none;
-    border: 1px solid var(--line); color: var(--muted);
-  }
-  .side .side-links a:hover { color: var(--accent); border-color: var(--accent); }
+  /* Smaller projects: the whole card is the link */
+  #sideGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(290px, 100%), 1fr)); gap: 36px 28px; margin-top: 26px; }
+  .side { position: relative; display: flex; flex-direction: column; }
+  .side .thumb { height: 210px; border: 1px solid var(--line); border-radius: 14px; background: var(--bg-2); color: var(--muted); display: grid; place-items: center; overflow: hidden; font-size: 2.4rem; margin-bottom: 16px; transition: border-color .15s; }
+  .side .thumb img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; }
+  .side .go::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: 14px; }
+  .side p { color: var(--muted); margin: 4px 0 6px; }
+  .side .end { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; margin-top: auto; }
+  .side .end small { font-size: .92rem; font-weight: 500; }
+  .side .end small i { margin-right: 8px; color: var(--muted); }
+  .side .src { position: relative; z-index: 2; width: 48px; height: 48px; display: grid; place-items: center; font-size: 1.25rem; color: var(--muted); border-radius: 10px; }
+  .side .src:hover { background: var(--bg-2); color: var(--text); }
+  .side:hover .thumb { border-color: var(--accent); }
+  .side:hover h3 { color: var(--accent); }
 
-  /* Toolkit */
-  .toolkit { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-  @media (max-width: 760px) { .toolkit { grid-template-columns: 1fr; } }
-  .tool-group { padding: 22px; border-radius: 20px; background: var(--card); border: 1px solid var(--line); }
-  .tool-group h4 { display: flex; align-items: center; gap: 10px; font-size: 1rem; font-weight: 600; margin-bottom: 14px; }
-  .tool-group h4 i { color: var(--accent); }
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
-  .chips span { font-size: .85rem; padding: 6px 12px; border-radius: 10px; background: var(--accent-soft); color: var(--text); }
+  /* About, education and tools */
+  .cv { display: grid; grid-template-columns: 1.25fr 1fr; gap: 72px; }
+  .cv::before, .contact::before { content: ""; grid-column: 1 / -1; border-top: 1px solid var(--line); margin-bottom: -16px; }
+  .cv .bio h2 { margin-bottom: 18px; }
+  .cv .bio p + p { margin-top: 14px; }
+  .cv strong { font-weight: 600; }
+  .facts { display: grid; gap: 28px; align-content: start; }
+  .facts h3 { margin-bottom: 4px; }
+  #toolkit div { display: grid; grid-template-columns: 112px 1fr; gap: 14px; padding: 5px 0; }
+  #toolkit dt { color: var(--muted); }
+  #toolkit dt i { width: 20px; margin-right: 8px; text-align: center; font-size: .9rem; }
+  #toolkit dd { margin: 0; font-weight: 500; }
 
   /* Contact */
-  .contact { text-align: center; padding: 56px 28px; border-radius: 32px; background: linear-gradient(160deg, var(--card), var(--bg-2)); border: 1px solid var(--line); }
-  .contact h2 { font-size: clamp(1.9rem, 4.5vw, 2.8rem); line-height: 1.1; letter-spacing: -.015em; font-weight: 600; margin: 12px 0 14px; }
-  .contact p { color: var(--muted); max-width: 30em; margin: 0 auto 28px; }
-  .contact .cta { justify-content: center; margin-top: 0; }
-  .contact .social-label { margin: 36px auto 0; font-size: .9rem; }
-  .social-list { list-style: none; padding: 0; margin: 14px auto 0; max-width: 420px; text-align: left; border: 1px solid var(--line); border-radius: 18px; background: var(--bg); overflow: hidden; }
-  .social-list li + li { border-top: 1px solid var(--line); }
-  .social-list a { display: flex; align-items: center; gap: 14px; padding: 14px 18px; color: var(--text); text-decoration: none; transition: background .15s; }
-  .social-list a:hover, .social-list a:focus-visible { background: var(--accent-soft); }
-  .social-list .s-icon { width: 20px; text-align: center; font-size: 1.1rem; color: var(--muted); transition: color .15s; }
-  .social-list a:hover .s-icon { color: var(--accent); }
-  .social-list .s-name { font-weight: 500; flex: 1; }
-  .social-list .s-handle { font-size: .88rem; color: var(--muted); }
-  .social-list .s-go { font-size: .8rem; color: var(--muted); }
-  .mail-wrap { position: relative; display: inline-flex; }
-  .mail-menu {
-    position: absolute; top: calc(100% + 10px); left: 50%; transform: translateX(-50%); z-index: 20;
-    min-width: 276px; padding: 8px; border-radius: 18px; text-align: left;
-    background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow);
-  }
+  .contact { display: grid; grid-template-columns: 1.25fr 1fr; gap: 72px; }
+  .c-lead { color: var(--muted); font-size: 1.12rem; margin: 14px 0 24px; max-width: 34em; }
+  .contact-btns { display: contents; }
+  .mail-wrap { position: relative; }
+  .mail-menu { position: absolute; z-index: 5; left: 0; bottom: calc(100% + 8px); width: 300px; max-width: calc(100vw - 40px); padding: 6px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); }
   .mail-menu[hidden] { display: none; }
-  .mail-addr { display: block; padding: 8px 12px 10px; font-size: .82rem; color: var(--muted); border-bottom: 1px solid var(--line); margin-bottom: 6px; white-space: nowrap; }
-  .mail-menu a, .mail-menu button {
-    display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px 12px; border-radius: 12px; border: 0;
-    background: none; color: var(--text); font: inherit; font-size: .92rem; font-weight: 500; text-decoration: none; cursor: pointer; text-align: left;
+  .mail-addr { display: block; padding: 10px 14px; font-size: .92rem; color: var(--muted); overflow-wrap: anywhere; }
+  .mail-menu a, .mail-menu button { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 48px; padding: 0 14px; border: 0; border-radius: 9px; background: none; font-weight: 500; text-align: left; }
+  .mail-menu a:hover, .mail-menu button:hover { background: var(--accent-soft); }
+  .mail-menu i { width: 20px; text-align: center; }
+  .social-label { color: var(--muted); }
+  .social-list a { display: flex; align-items: center; gap: 14px; min-height: 52px; border-bottom: 1px solid var(--line); }
+  .social-list a:hover .s-name { color: var(--accent); }
+  .s-icon { width: 20px; text-align: center; color: var(--muted); }
+  .s-name { flex: 1; font-weight: 600; }
+  .s-handle { color: var(--muted); font-size: .95rem; }
+  .s-go { font-size: .75rem; color: var(--muted); }
+  footer.wrap { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding-bottom: 32px; color: var(--muted); font-size: .95rem; }
+  footer a { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; }
+  footer a:hover { color: var(--text); }
+
+  /* Texts stay hidden until the content files are in, so an old text never flashes. */
+  .js [data-i18n], .js [data-i18n-html] { transition: opacity .25s; }
+  .js:not(.ready) [data-i18n], .js:not(.ready) [data-i18n-html] { opacity: 0; }
+
+  @media (max-width: 900px) {
+    .wrap { padding-left: 20px; padding-right: 20px; }
+    section { padding-bottom: 64px; }
+    .hero { grid-template-columns: 1fr; gap: 28px; padding-top: 20px; padding-bottom: 56px; }
+    .hero img { order: -1; width: 150px; height: 176px; }
+    .lead { font-size: 1.12rem; }
+    .kin, .cv, .contact { grid-template-columns: 1fr; gap: 32px; }
+    .cv::before, .contact::before { margin-bottom: 8px; }
+    .phones { order: -1; height: 56vw; padding: 28px 18px 0; gap: 14px; }
   }
-  .mail-menu a:hover, .mail-menu button:hover, .mail-menu a:focus-visible, .mail-menu button:focus-visible { background: var(--accent-soft); }
-  .mail-menu i { width: 18px; text-align: center; color: var(--accent); }
-
-  footer { padding: 36px 0 48px; color: var(--muted); font-size: .85rem; }
-  footer .wrap { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; }
-  footer a { text-decoration: none; color: var(--muted); }
-  footer a:hover { color: var(--accent); }
-
-  /* Reveal */
-  .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
-  .js .reveal.in { opacity: 1; transform: none; }
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    .js .reveal { opacity: 1; transform: none; transition: none; }
-    .btn, .social-list a, .social-list .s-icon, .side { transition: none; }
+  @media (max-width: 640px) { .nav-links a { display: none; } .phones img { border-radius: 12px; } .phones img:last-child { margin-top: 30px; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+  @media print {
+    :root, :root[data-theme="dark"] { --bg: #fff; --bg-2: #f3f5f7; --text: #111; --muted: #444; --line: #ccc; --accent: #1d4f91; }
+    nav, .gallery-head, .gallery, .more-link, footer, .mail-menu { display: none !important; }
+    body { font-size: 10.5pt; } section { padding-bottom: 28px; break-inside: avoid; } .hero { padding: 0 0 28px; }
   }
 </style>
 </head>
 <body>
 
-<nav id="nav">
-  <div class="wrap">
-    <a class="brand" href="#top" aria-label="Home">
-      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M48.7 12.1A26 26 0 1 0 57.6 27.5" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><circle cx="55" cy="19.6" r="2.9" fill="currentColor"/><clipPath id="lg-nav"><rect width="64" height="43.5"/></clipPath><g clip-path="url(#lg-nav)" fill="none" stroke="currentColor" stroke-width="3.3" stroke-miterlimit="10"><path d="M15.6 46 25 22l9.4 24M29.6 46 39 22l9.4 24M19.7 35.5h10.6M33.7 35.5h10.6"/></g></svg>
-      <span>Abdulsamet</span>
-    </a>
-    <div class="nav-links">
-      <a href="#about" class="hide-md" data-i18n="nav_about">About</a>
-      <a href="#kinmichi">Kinmichi</a>
-      <a href="#side" class="hide-sm" data-i18n="nav_side">Side projects</a>
-      <a href="#contact" class="hide-md" data-i18n="nav_contact">Contact</a>
-      <button class="icon-btn" id="langBtn" type="button" aria-label="Türkçe'ye geç">TR</button>
-      <button class="icon-btn" id="themeBtn" type="button" aria-label="Toggle theme"><i class="fa-solid fa-circle-half-stroke"></i></button>
-    </div>
+<div id="top"></div>
+<nav class="wrap" aria-label="Main">
+  <a class="brand" href="#top" aria-label="Abdulsamet">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M48.7 12.1A26 26 0 1 0 57.6 27.5" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><circle cx="55" cy="19.6" r="2.9" fill="currentColor"/><clipPath id="lg-nav"><rect width="64" height="43.5"/></clipPath><g clip-path="url(#lg-nav)" fill="none" stroke="currentColor" stroke-width="3.3" stroke-miterlimit="10"><path d="M15.6 46 25 22l9.4 24M29.6 46 39 22l9.4 24M19.7 35.5h10.6M33.7 35.5h10.6"/></g></svg>
+    <span>Abdulsamet</span>
+  </a>
+  <div class="nav-links">
+    <a href="#kinmichi" data-i18n="nav_side">Projects</a>
+    <a href="#about" data-i18n="nav_about">About</a>
+    <a href="#contact" data-i18n="nav_contact">Contact</a>
+    <button class="icon-btn" id="langBtn" type="button" aria-label="Türkçe'ye geç">TR</button>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="Toggle theme">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><mask id="moon"><rect width="24" height="24" fill="#fff"/><circle class="bite" cx="16.5" cy="8" r="6.6" fill="#000"/></mask><g mask="url(#moon)"><circle class="disc" cx="12" cy="12" r="5" fill="currentColor"/></g><path class="rays" d="M12 1.8v2M12 20.2v2M1.8 12h2M20.2 12h2M4.8 4.8l1.4 1.4M17.8 17.8l1.4 1.4M4.8 19.2l1.4-1.4M17.8 6.2l1.4-1.4"/></svg>
+    </button>
   </div>
 </nav>
 
-<header class="hero" id="top">
-  <svg class="enso" viewBox="0 0 200 200" aria-hidden="true">
-    <path d="M146 46 A70 70 0 1 0 168 92" fill="none" stroke="var(--accent)" stroke-width="10" stroke-linecap="round" opacity=".35"/>
-    <circle cx="160" cy="44" r="7" fill="var(--accent)" opacity=".55"/>
-  </svg>
-  <div class="wrap">
-    <div class="hero-inner">
-      <img class="avatar reveal" src="assets/avatar.jpg" alt="Abdulsamet Açıkgöz" width="148" height="148">
-      <div class="reveal">
-        <span class="eyebrow" data-i18n="hero_hello">Hi, I'm</span>
-        <h1 class="serif">Abdulsamet Açıkgöz</h1>
-        <p class="lead" data-i18n-html="hero_lead">I study Management Information Systems at <strong>Bursa Uludağ University</strong>. I'm into AI, and in my free time I build apps I actually want to use myself.</p>
-        <div class="meta">
-          <span><i class="fa-solid fa-location-dot"></i><span data-i18n="location">Kocaeli, Türkiye</span></span>
-          <span><i class="fa-solid fa-graduation-cap"></i><span data-i18n="hero_meta_uni">MIS · Bursa Uludağ University</span></span>
-        </div>
-        <div class="cta">
-          <a class="btn primary" href="#kinmichi"><i class="fa-solid fa-arrow-down"></i><span data-i18n="hero_cta_work">My projects</span></a>
-          <a class="btn" href="#contact"><i class="fa-regular fa-paper-plane"></i><span data-i18n="hero_cta_contact">Get in touch</span></a>
-        </div>
-      </div>
+<main>
+<header class="wrap hero">
+  <div>
+    <h1>Abdulsamet Açıkgöz</h1>
+    <p class="lead" data-i18n-html="hero_lead">I study Management Information Systems at <strong>Bursa Uludağ University</strong>. I'm into AI, and in my free time I build apps I actually want to use myself.</p>
+    <div class="btns">
+      <a class="btn main" href="#kinmichi"><span data-i18n="hero_cta_work">My projects</span></a>
+      <a class="btn" id="cvBtn" data-part="cv" href="/assets/Abdulsamet-Acikgoz-CV-EN.pdf" download><i class="fa-solid fa-download"></i><span data-i18n="hero_cta_cv">Download CV</span></a>
+      <span class="contact-btns"><a class="btn" href="https://www.linkedin.com/in/abdulsametacikgoz/"><i class="fa-brands fa-linkedin-in"></i>LinkedIn</a><a class="btn" href="https://github.com/sametackgz41"><i class="fa-brands fa-github"></i>GitHub</a></span>
     </div>
   </div>
+  <img id="avatar" src="/assets/avatar.jpg" alt="Abdulsamet Açıkgöz" width="460" height="460" fetchpriority="high">
 </header>
-
-<section id="about" class="alt">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <span class="eyebrow" data-i18n="about_tag">About</span>
-      <h2 class="serif" data-i18n="about_title">A bit about me</h2>
-    </div>
-    <div class="about">
-      <div class="reveal">
-        <p data-i18n-html="about_p1">My department sits between business and software: how companies run, and the systems behind them. What pulls me in most is <strong>artificial intelligence</strong>, especially the everyday side of it, like tools that save people time.</p>
-        <p data-i18n-html="about_p2">I like learning by building things. My biggest project so far is <strong>Kinmichi</strong>, a habit tracker for Android that I design and code on my own. It's free and open source.</p>
-      </div>
-      <div class="facts reveal">
-        <div class="fact"><i class="fa-solid fa-graduation-cap"></i><div><small data-i18n="fact_study_l">Studying</small><span data-i18n="fact_study">Management Information Systems</span></div></div>
-        <div class="fact"><i class="fa-solid fa-building-columns"></i><div><small data-i18n="fact_uni_l">University</small><span data-i18n="fact_uni">Bursa Uludağ University</span></div></div>
-        <div class="fact"><i class="fa-solid fa-brain"></i><div><small data-i18n="fact_int_l">Interested in</small><span data-i18n="fact_int">Artificial intelligence · Data · Information systems</span></div></div>
-        <div class="fact"><i class="fa-solid fa-location-dot"></i><div><small data-i18n="fact_loc_l">Based in</small><span data-i18n="location">Kocaeli, Türkiye</span></div></div>
-      </div>
-    </div>
-  </div>
-</section>
 
 <section id="kinmichi">
   <div class="wrap">
-    <div class="section-head reveal">
-      <span class="eyebrow" data-i18n="feat_tag">Featured project</span>
-      <h2 class="serif" data-i18n="feat_title">What I'm working on</h2>
-    </div>
-
-    <article class="feature reveal">
+    <div class="kin">
       <div>
-        <div class="project-title">
-          <img src="assets/kinmichi-icon.png" alt="" width="56" height="56">
-          <div>
-            <h3 class="serif">Kinmichi</h3>
-            <span class="kanji" data-i18n="k_kanji">金道 · the golden path</span>
-          </div>
-        </div>
+        <h2>Kinmichi</h2>
+        <p class="kanji" data-i18n="k_kanji">金道 · the golden path</p>
         <p class="desc" data-i18n="k_desc">A habit tracker that doesn't punish you for missing a day. Every habit has an easier "bad day" version, and if you skip one, the app reminds you not to skip twice. When you get back on track, the comeback shows up in gold.</p>
         <ul class="highlights">
-          <li><i class="fa-solid fa-feather-pointed"></i><span data-i18n="k_h1">Material You design with seven palettes, light and dark</span></li>
-          <li><i class="fa-solid fa-mobile-screen-button"></i><span data-i18n="k_h2">Home-screen widgets and a Wear OS tile and watch app</span></li>
-          <li><i class="fa-solid fa-language"></i><span data-i18n="k_h3">10 languages; sign in with Google, GitHub or as a guest</span></li>
-          <li><i class="fa-solid fa-lock-open"></i><span data-i18n="k_h4">Free, open source (MIT) and ad-free</span></li>
+          <li data-i18n="k_h1">Material You design with seven palettes, light and dark</li>
+          <li data-i18n="k_h2">Home-screen widgets and a Wear OS tile and watch app</li>
+          <li data-i18n="k_h3">10 languages; sign in with Google, GitHub or as a guest</li>
+          <li data-i18n="k_h4">Free, open source (MIT) and ad-free</li>
         </ul>
-        <div class="tags"><span>Kotlin</span><span>Jetpack Compose</span><span>Wear OS</span><span>Firebase</span><span data-i18n="tag_os">Open source</span></div>
-        <div class="links">
-          <a class="btn primary" href="/kinmichi/"><i class="fa-solid fa-arrow-up-right-from-square"></i><span data-i18n="btn_site">Website</span></a>
-          <a class="btn" href="https://github.com/sametackgz41/kinmichi/releases/latest"><i class="fa-solid fa-download"></i><span data-i18n="btn_download">Download</span></a>
+        <p class="stack"><span>Kotlin</span><span>Jetpack Compose</span><span>Wear OS</span><span>Firebase</span><span data-i18n="tag_os">Open source</span></p>
+        <div class="btns">
+          <a class="btn main" id="apkBtn" href="https://github.com/sametackgz41/kinmichi/releases/latest"><i class="fa-solid fa-download"></i><span data-i18n="btn_download">Download</span></a>
+          <a class="btn" href="/kinmichi/"><span data-i18n="btn_site">Website</span></a>
           <a class="btn" href="https://github.com/sametackgz41/kinmichi"><i class="fa-brands fa-github"></i><span data-i18n="btn_source">Source</span></a>
         </div>
       </div>
       <div class="phones">
-        <div class="phone back"><img class="k-img" data-light="hero_light" data-dark="hero_light" alt="Kinmichi Today screen, light theme" width="900" height="1336" loading="lazy"></div>
-        <div class="phone front"><img class="k-img" data-light="hero_dark" data-dark="hero_dark" alt="Kinmichi Today screen, dark theme" width="900" height="1336" loading="lazy"></div>
+        <img class="k-img" data-light="hero_light" data-dark="hero_light" alt="Kinmichi Today screen, light theme" width="900" height="1336">
+        <img class="k-img" data-light="hero_dark" data-dark="hero_dark" alt="Kinmichi Today screen, dark theme" width="900" height="1336">
       </div>
-    </article>
-
-    <div class="gallery-head reveal">
-      <h4 data-i18n="gal_title">Screenshots</h4>
+    </div>
+    <div class="gallery-head" data-part="gallery">
+      <h3 data-i18n="gal_title">Screenshots</h3>
       <div class="gallery-nav">
         <button type="button" id="galPrev" aria-label="Previous screenshots"><i class="fa-solid fa-arrow-left"></i></button>
         <button type="button" id="galNext" aria-label="Next screenshots"><i class="fa-solid fa-arrow-right"></i></button>
       </div>
     </div>
-    <div class="gallery reveal" id="gallery" tabindex="0" aria-label="Kinmichi screenshots">
+    <div class="gallery" id="gallery" data-part="gallery" tabindex="0" role="group" aria-label="Kinmichi screenshots">
       <figure class="shot"><div class="frame"><img class="k-img" data-light="gal_today_light" data-dark="gal_today_dark" alt="" width="620" height="543" loading="lazy"></div>
         <figcaption><b data-i18n="g1_t">Today</b><span data-i18n="g1_d">Daily progress, streaks and one-tap check-ins</span></figcaption></figure>
       <figure class="shot"><div class="frame"><img class="k-img" data-light="gal_progress_light" data-dark="gal_progress_dark" alt="" width="620" height="543" loading="lazy"></div>
@@ -409,93 +296,67 @@
       <figure class="shot"><div class="frame"><img class="k-img" data-light="feat_alarm" data-dark="feat_alarm_dark" alt="" width="720" height="871" loading="lazy"></div>
         <figcaption><b data-i18n="g6_t">Wake-up alarm</b><span data-i18n="g6_d">A real alarm you turn off by solving small tasks</span></figcaption></figure>
     </div>
-    <a class="more-link reveal" href="/kinmichi/"><span data-i18n="more_k">More on Kinmichi's own site</span> <i class="fa-solid fa-arrow-right"></i></a>
+    <a class="more-link" data-part="gallery" href="/kinmichi/"><span data-i18n="more_k">More on Kinmichi's own site</span> <i class="fa-solid fa-arrow-right"></i></a>
   </div>
 </section>
 
-<section id="side" class="alt">
+<section id="side" data-part="side">
   <div class="wrap">
-    <div class="section-head reveal">
-      <span class="eyebrow" data-i18n="side_tag">Side projects</span>
-      <h2 class="serif" data-i18n="side_title">Smaller projects</h2>
-    </div>
-    <div class="side-grid" id="sideGrid">
-      <article class="side reveal">
+    <h2 data-i18n="side_title">Smaller projects</h2>
+    <div id="sideGrid">
+      <article class="side">
         <div class="thumb"><img src="assets/kampusag.png" alt="KampüsAğ sign-in page" width="800" height="720" loading="lazy"></div>
-        <div class="body">
-          <h4>KampüsAğ</h4>
-          <p data-i18n="s1_d">A community platform for students, alumni and university staff that I built at an R&amp;D camp: events, career advice and shared notes.</p>
-          <div class="row">
-            <small><i class="fa-brands fa-react"></i>React · Vite</small>
-            <div class="side-links">
-              <a href="https://kampusag.abdulsametacikgoz.com" aria-label="KampüsAğ live demo"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
-              <a href="https://github.com/sametackgz41/KampusAg" aria-label="KampüsAğ source on GitHub"><i class="fa-brands fa-github"></i></a>
-            </div>
-          </div>
-        </div>
+        <h3><a class="go" href="https://kampusag.abdulsametacikgoz.com">KampüsAğ</a></h3>
+        <p data-i18n="s1_d">A community platform for students, alumni and university staff that I built at an R&amp;D camp: events, career advice and shared notes.</p>
+        <div class="end"><small><i class="fa-brands fa-react"></i>React · Vite</small><a class="src" href="https://github.com/sametackgz41/KampusAg" aria-label="KampüsAğ source on GitHub"><i class="fa-brands fa-github"></i></a></div>
       </article>
-      <article class="side reveal">
-        <div class="thumb icon"><i class="fa-solid fa-book-open"></i></div>
-        <div class="body">
-          <h4>lnreader-plugins-tr</h4>
-          <p data-i18n="s2_d">Turkish sources for LNReader, an open-source app for reading light novels.</p>
-          <div class="row">
-            <small><i class="fa-brands fa-js"></i>JavaScript</small>
-            <div class="side-links">
-              <a href="https://github.com/sametackgz41/lnreader-plugins-tr" aria-label="lnreader-plugins-tr source on GitHub"><i class="fa-brands fa-github"></i></a>
-            </div>
-          </div>
-        </div>
+      <article class="side">
+        <div class="thumb"><i class="fa-solid fa-book-open"></i></div>
+        <h3><a class="go" href="https://github.com/sametackgz41/lnreader-plugins-tr">lnreader-plugins-tr</a></h3>
+        <p data-i18n="s2_d">Turkish sources for LNReader, an open-source app for reading light novels.</p>
+        <div class="end"><small><i class="fa-brands fa-js"></i>JavaScript</small></div>
       </article>
-      <article class="side reveal">
-        <div class="thumb icon"><i class="fa-solid fa-file-zipper"></i></div>
-        <div class="body">
-          <h4>novel-compiler</h4>
-          <p data-i18n="s3_d">Gathers web novel chapters into an EPUB so you can read them offline.</p>
-          <div class="row">
-            <small><i class="fa-brands fa-node-js"></i>Node.js · Express</small>
-            <div class="side-links">
-              <a href="https://github.com/sametackgz41/novel-compiler" aria-label="novel-compiler source on GitHub"><i class="fa-brands fa-github"></i></a>
-            </div>
-          </div>
-        </div>
+      <article class="side">
+        <div class="thumb"><i class="fa-solid fa-file-zipper"></i></div>
+        <h3><a class="go" href="https://github.com/sametackgz41/novel-compiler">novel-compiler</a></h3>
+        <p data-i18n="s3_d">Gathers web novel chapters into an EPUB so you can read them offline.</p>
+        <div class="end"><small><i class="fa-brands fa-node-js"></i>Node.js · Express</small></div>
       </article>
     </div>
   </div>
 </section>
 
-<section>
-  <div class="wrap">
-    <div class="section-head reveal">
-      <span class="eyebrow" data-i18n="tool_tag">Toolkit</span>
-      <h2 class="serif" data-i18n="tool_title">Tools I use</h2>
+<section id="about">
+  <div class="wrap cv">
+    <div class="bio">
+      <h2 data-i18n="about_title">A bit about me</h2>
+      <p data-i18n-html="about_p1">My department sits between business and software: how companies run, and the systems behind them. What pulls me in most is <strong>artificial intelligence</strong>, especially the everyday side of it, like tools that save people time.</p>
+      <p data-i18n-html="about_p2">I like learning by building things. My biggest project so far is <strong>Kinmichi</strong>, a habit tracker for Android that I design and code on my own. It's free and open source.</p>
     </div>
-    <div class="toolkit" id="toolkit">
-      <div class="tool-group reveal">
-        <h4><i class="fa-solid fa-mobile-screen"></i><span data-i18n="tool_mobile">Mobile</span></h4>
-        <div class="chips"><span>Kotlin</span><span>Jetpack Compose</span><span>Wear OS</span><span>Firebase</span></div>
+    <div class="facts">
+      <div data-part="education"><h3 data-i18n="edu_title">Education</h3><p data-i18n="fact_study">Management Information Systems</p><p class="muted" data-i18n="fact_uni">Bursa Uludağ University</p><p class="muted" data-i18n="fact_year">2nd year · expected graduation 2029</p></div>
+      <div data-part="tools"><h3 data-i18n="tool_title">Tools I use</h3>
+    <dl id="toolkit">
+      <div><dt><i class="fa-solid fa-mobile-screen"></i><span data-i18n="tool_mobile">Mobile</span></dt><dd>Kotlin, Jetpack Compose, Wear OS, Firebase</dd></div>
+      <div><dt><i class="fa-solid fa-code"></i>Web</dt><dd>JavaScript, React, Vite, Node.js, Express, HTML &amp; CSS</dd></div>
+      <div><dt><i class="fa-solid fa-screwdriver-wrench"></i><span data-i18n="tool_other">Other</span></dt><dd>C#, Git &amp; GitHub, GitHub Actions</dd></div>
+    </dl>
       </div>
-      <div class="tool-group reveal">
-        <h4><i class="fa-solid fa-code"></i>Web</h4>
-        <div class="chips"><span>JavaScript</span><span>React</span><span>Vite</span><span>Node.js</span><span>Express</span><span>HTML &amp; CSS</span></div>
-      </div>
-      <div class="tool-group reveal">
-        <h4><i class="fa-solid fa-screwdriver-wrench"></i><span data-i18n="tool_other">Other</span></h4>
-        <div class="chips"><span>C#</span><span>Git &amp; GitHub</span><span>GitHub Actions</span></div>
-      </div>
+      <div data-part="languages"><h3 data-i18n="lang_title">Languages</h3><p data-i18n="fact_langs">Turkish (native) · German (A2+) · English (A2)</p></div>
+      <div data-part="interests"><h3 data-i18n="fact_int_l">Interested in</h3><p data-i18n="fact_int">Artificial intelligence · Data · Information systems</p></div>
+      <div data-part="location"><h3 data-i18n="fact_loc_l">Based in</h3><p data-i18n="location">Kocaeli, Türkiye</p></div>
     </div>
   </div>
 </section>
 
-<section id="contact" class="alt">
-  <div class="wrap">
-    <div class="contact reveal">
-      <span class="eyebrow" data-i18n="c_tag">Contact</span>
-      <h2 class="serif" data-i18n="c_title">Get in touch</h2>
-      <p data-i18n="c_lead">I'm open to internships and joint projects, and always up for a chat about tech. Email is the quickest way to reach me.</p>
-      <div class="cta">
+<section id="contact">
+  <div class="wrap contact">
+    <div>
+      <h2 data-i18n="c_title">Get in touch</h2>
+      <p class="c-lead" data-i18n="c_lead">I'm looking for an internship where I can learn and improve, in my final year or earlier. I'm also open to joint projects and always up for a chat about tech. Email is the quickest way to reach me.</p>
+      <div class="btns">
         <div class="mail-wrap">
-          <button class="btn primary" id="mailBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="mailMenu"><i class="fa-regular fa-envelope"></i><span data-i18n="c_email">Email me</span></button>
+          <button class="btn main" id="mailBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="mailMenu"><i class="fa-regular fa-envelope"></i><span data-i18n="c_email">Email me</span></button>
           <div class="mail-menu" id="mailMenu" hidden>
             <span class="mail-addr" id="mailAddr"></span>
             <a id="mGmail" href="#contact"><i class="fa-brands fa-google"></i>Gmail</a>
@@ -504,43 +365,41 @@
             <button type="button" id="copyBtn"><i class="fa-regular fa-copy"></i><span id="copyLabel" data-i18n="c_copy">Copy address</span></button>
           </div>
         </div>
-        <span id="contactBtns" style="display:contents"><a class="btn" href="https://www.linkedin.com/in/abdulsametacikgoz/"><i class="fa-brands fa-linkedin-in"></i>LinkedIn</a>
+        <span class="contact-btns"><a class="btn" href="https://www.linkedin.com/in/abdulsametacikgoz/"><i class="fa-brands fa-linkedin-in"></i>LinkedIn</a>
         <a class="btn" href="https://github.com/sametackgz41"><i class="fa-brands fa-github"></i>GitHub</a></span>
       </div>
       <span class="sr-only" id="copyStatus" aria-live="polite"></span>
+    </div>
+    <div>
       <p class="social-label" data-i18n="c_social">You can also find me here</p>
       <ul class="social-list" id="socialList" aria-label="Social media">
         <li><a href="https://www.instagram.com/41samet49/"><i class="fa-brands fa-instagram s-icon" aria-hidden="true"></i><span class="s-name">Instagram</span><span class="s-handle">@41samet49</span><i class="fa-solid fa-arrow-up-right-from-square s-go" aria-hidden="true"></i></a></li>
         <li><a href="https://www.threads.net/@41samet49"><i class="fa-brands fa-threads s-icon" aria-hidden="true"></i><span class="s-name">Threads</span><span class="s-handle">@41samet49</span><i class="fa-solid fa-arrow-up-right-from-square s-go" aria-hidden="true"></i></a></li>
         <li><a href="https://x.com/sametacikgoz41"><i class="fa-brands fa-x-twitter s-icon" aria-hidden="true"></i><span class="s-name">X</span><span class="s-handle">@sametacikgoz41</span><i class="fa-solid fa-arrow-up-right-from-square s-go" aria-hidden="true"></i></a></li>
-        <li><a href="https://www.tiktok.com/@sametackgz4"><i class="fa-brands fa-tiktok s-icon" aria-hidden="true"></i><span class="s-name">TikTok</span><span class="s-handle">@sametackgz4</span><i class="fa-solid fa-arrow-up-right-from-square s-go" aria-hidden="true"></i></a></li>
       </ul>
     </div>
   </div>
 </section>
+</main>
 
-<footer>
-  <div class="wrap">
-    <span>© 2026 Abdulsamet Açıkgöz</span>
-    <a href="#top"><span data-i18n="back_top">Back to top</span> <i class="fa-solid fa-arrow-up"></i></a>
-  </div>
+<footer class="wrap">
+  <span>© 2026 Abdulsamet Açıkgöz</span>
+  <a href="#top"><span data-i18n="back_top">Back to top</span> <i class="fa-solid fa-arrow-up"></i></a>
 </footer>
 
 <script>
   var I18N_TR = {
-    nav_about: 'Hakkımda', nav_side: 'Yan projeler', nav_contact: 'İletişim',
-    hero_hello: 'Merhaba, ben',
+    nav_about: 'Hakkımda', nav_side: 'Projeler', nav_contact: 'İletişim',
     hero_lead: '<strong>Bursa Uludağ Üniversitesi</strong>\'nde Yönetim Bilişim Sistemleri okuyorum. Yapay zekayla ilgileniyorum, boş zamanlarımda da kendi kullanmak isteyeceğim uygulamalar yapıyorum.',
-    hero_meta_uni: 'YBS · Bursa Uludağ Üniversitesi',
-    hero_cta_work: 'Projelerim', hero_cta_contact: 'Bana yaz',
-    about_tag: 'Hakkımda', about_title: 'Kısaca ben',
+    hero_cta_work: 'Projelerim', hero_cta_cv: 'CV indir',
+    about_title: 'Kısaca ben',
     about_p1: 'Bölümüm işletme ile yazılımın arasında bir yerde duruyor: şirketlerin nasıl işlediği ve bunun arkasındaki sistemler. Beni en çok çeken konu <strong>yapay zeka</strong>, özellikle de gündelik hayattaki tarafı; insanlara zaman kazandıran araçlar gibi.',
     about_p2: 'Bir şeyler yaparak öğrenmeyi seviyorum. Şimdiye kadarki en büyük projem <strong>Kinmichi</strong>: tasarımından koduna kadar tek başıma geliştirdiğim bir Android alışkanlık uygulaması. Ücretsiz ve açık kaynak.',
-    fact_study_l: 'Bölüm', fact_study: 'Yönetim Bilişim Sistemleri',
-    fact_uni_l: 'Üniversite', fact_uni: 'Bursa Uludağ Üniversitesi',
+    edu_title: 'Eğitim', fact_study: 'Yönetim Bilişim Sistemleri',
+    fact_uni: 'Bursa Uludağ Üniversitesi', fact_year: '2. sınıf · tahmini mezuniyet 2029',
+    lang_title: 'Diller', fact_langs: 'Türkçe (ana dil) · Almanca (A2+) · İngilizce (A2)',
     fact_int_l: 'İlgi alanları', fact_int: 'Yapay zeka · Veri · Bilgi sistemleri',
     fact_loc_l: 'Konum',
-    feat_tag: 'Öne çıkan proje', feat_title: 'Üzerinde çalıştığım proje',
     k_kanji: '金道 · altın yol',
     k_desc: 'Bir günü kaçırdın diye seni cezalandırmayan bir alışkanlık uygulaması. Her alışkanlığın daha kolay bir "kötü gün" versiyonu var; bir gün kaçırırsan uygulama ikincisini kaçırmaman için hatırlatıyor. Yeniden başladığında da bu dönüş altın renkle görünüyor.',
     k_h1: 'Yedi renk paleti, açık ve koyu temayla Material You tasarımı',
@@ -557,13 +416,13 @@
     g5_t: 'Widget\'lar', g5_d: 'Bugün\'den mini ısı haritasına sekiz ana ekran widget\'ı',
     g6_t: 'Uyandıran alarm', g6_d: 'Küçük görevleri çözerek kapattığın gerçek bir alarm',
     more_k: 'Kinmichi\'nin kendi sitesinde daha fazlası',
-    side_tag: 'Yan projeler', side_title: 'Küçük projeler',
+    side_title: 'Küçük projeler',
     s1_d: 'Bir Ar-Ge kampında geliştirdiğim; öğrenciler, mezunlar ve üniversite yönetimi için bir topluluk platformu: etkinlikler, kariyer tavsiyeleri ve not paylaşımı.',
     s2_d: 'Hafif roman okuma uygulaması LNReader için Türkçe kaynaklar.',
     s3_d: 'Web romanlarının bölümlerini toplayıp çevrimdışı okumak için EPUB\'a çeviriyor.',
-    tool_tag: 'Araçlar', tool_title: 'Kullandığım araçlar', tool_mobile: 'Mobil', tool_other: 'Diğer',
-    c_tag: 'İletişim', c_title: 'Tanışalım',
-    c_lead: 'Staja ve ortak projelere açığım, teknoloji üzerine sohbet etmeyi de severim. Bana en hızlı e-postayla ulaşırsın.',
+    tool_title: 'Kullandığım araçlar', tool_mobile: 'Mobil', tool_other: 'Diğer',
+    c_title: 'Tanışalım',
+    c_lead: 'Kendimi geliştirebileceğim bir staj arıyorum; son sınıfta ya da daha önce başlayabilirim. Ortak projelere de açığım, teknoloji üzerine sohbet etmeyi severim. Bana en hızlı e-postayla ulaşırsın.',
     c_email: 'E-posta gönder', c_social: 'Beni burada da bulabilirsin', m_app: 'Mail uygulaması', c_copy: 'Adresi kopyala',
     back_top: 'Başa dön'
   };
@@ -599,12 +458,13 @@
     var lb = document.getElementById('langBtn');
     lb.textContent = tr ? 'EN' : 'TR';
     lb.setAttribute('aria-label', tr ? UI.tr.toEn : UI.en.toTr);
+    document.getElementById('cvBtn').href = '/assets/Abdulsamet-Acikgoz-CV-' + (tr ? 'TR' : 'EN') + '.pdf';
     paintTheme(); paintShots();
   }
 
   function paintTheme() {
     var dark = theme() === 'dark', t = UI[lang()], btn = document.getElementById('themeBtn');
-    btn.innerHTML = dark ? '<i class="fa-solid fa-sun"></i>' : '<i class="fa-solid fa-moon"></i>';
+    btn.dataset.shows = dark ? 'sun' : 'moon';
     btn.setAttribute('aria-label', dark ? t.toLight : t.toDark);
   }
 
@@ -656,7 +516,7 @@
   // External links open in a new tab.
   function externalLinks() {
     document.querySelectorAll('a[href^="http"]').forEach(function (a) {
-      if (a.hostname !== location.hostname) { a.target = '_blank'; a.rel = 'noopener'; }
+      if (a.hostname !== location.hostname && !a.dataset.direct) { a.target = '_blank'; a.rel = 'noopener'; }
     });
   }
   externalLinks();
@@ -664,7 +524,7 @@
   // Gallery arrows.
   (function () {
     var g = document.getElementById('gallery'), prev = document.getElementById('galPrev'), next = document.getElementById('galNext');
-    var step = function () { var s = g.querySelector('.shot'); return s ? s.getBoundingClientRect().width + 16 : 300; };
+    var step = function () { var s = g.querySelector('.shot'); return s ? s.getBoundingClientRect().width + 20 : 300; };
     var update = function () {
       prev.disabled = g.scrollLeft <= 4;
       next.disabled = g.scrollLeft + g.clientWidth >= g.scrollWidth - 4;
@@ -682,27 +542,26 @@
     g.addEventListener('scroll', update, { passive: true }); addEventListener('resize', update); update();
   })();
 
-  // Nav border on scroll.
+  // One-click download: point the button at the newest phone APK. If GitHub can't be reached it still opens the release page.
   (function () {
-    var nav = document.getElementById('nav');
-    var on = function () { nav.classList.toggle('scrolled', scrollY > 8); };
-    addEventListener('scroll', on, { passive: true }); on();
+    var btn = document.getElementById('apkBtn'), KEY = 'kinmichi-apk';
+    var use = function (u) { btn.href = u; btn.removeAttribute('target'); btn.dataset.direct = '1'; };
+    var ok = function (u) { return /^https:\/\/github\.com\/sametackgz41\/kinmichi\/releases\/download\/.+\.apk$/.test(u || ''); };
+    try { var saved = sessionStorage.getItem(KEY); if (ok(saved)) { use(saved); return; } } catch (e) {}
+    var load = function () {
+      fetch('https://api.github.com/repos/sametackgz41/kinmichi/releases/latest').then(function (r) { if (!r.ok) throw r.status; return r.json(); }).then(function (rel) {
+        var a = (rel.assets || []).filter(function (x) { return ok(x.browser_download_url) && !/wear/i.test(x.name); })[0];
+        if (a) { use(a.browser_download_url); try { sessionStorage.setItem(KEY, a.browser_download_url); } catch (e) {} }
+      }).catch(function () {});
+    };
+    if (!('IntersectionObserver' in window)) { load(); return; }
+    var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { io.disconnect(); load(); } }, { rootMargin: '600px' });
+    io.observe(btn);
   })();
-
-  // Reveal on scroll. Started once the content files below are in, so the old text never flashes.
-  var io = null;
-  function startReveal() {
-    var els = document.querySelectorAll('.reveal:not(.in)');
-    if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); return; }
-    if (!io) io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-    els.forEach(function (e) { io.observe(e); });
-  }
 
   applyLang();
 
-  // Editable content lives in /content/*.json (edited through the admin panel, see .pages.yml).
+  // Editable content lives in /content/*.json (edited with the live editor, /admin/editor.js).
   // The text already in this page is only a fallback for when those files can't be loaded.
   (function () {
     var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
@@ -731,15 +590,14 @@
       if (!list.length) return;
       document.getElementById('sideGrid').innerHTML = list.map(function (p, i) {
         var t = esc(p.title), img = url(p.image);
-        var thumb = img
-          ? '<div class="thumb"><img src="' + img + '" alt="' + esc(p.image_alt) + '" loading="lazy"></div>'
-          : '<div class="thumb icon"><i class="' + (icon(p.icon) || 'fa-solid fa-cube') + '"></i></div>';
-        var links = (url(p.live_url) ? '<a href="' + url(p.live_url) + '" aria-label="' + t + ' live demo"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>' : '')
-          + (url(p.source_url) ? '<a href="' + url(p.source_url) + '" aria-label="' + t + ' source on GitHub"><i class="fa-brands fa-github"></i></a>' : '');
-        return '<article class="side reveal" data-index="' + i + '">' + thumb + '<div class="body"><h4 data-edit="title">' + t + '</h4>'
-          + '<p data-i18n="side_' + i + '_d"></p><div class="row"><small>'
+        var thumb = img ? '<img src="' + img + '" alt="' + esc(p.image_alt) + '" loading="lazy">' : '<i class="' + (icon(p.icon) || 'fa-solid fa-cube') + '"></i>';
+        var live = url(p.live_url), src = url(p.source_url), main = live || src;   // the whole row opens this address
+        return '<article class="side" data-index="' + i + '"><div class="thumb">' + thumb + '</div>'
+          + '<h3>' + (main ? '<a class="go" href="' + main + '">' : '') + '<span data-edit="title">' + t + '</span>' + (main ? '</a>' : '') + '</h3>'
+          + '<p data-i18n="side_' + i + '_d"></p><div class="end"><small>'
           + (p.tech_icon ? '<i class="' + icon(p.tech_icon) + '"></i>' : '') + '<span data-edit="tech">' + esc(p.tech) + '</span></small>'
-          + '<div class="side-links">' + links + '</div></div></div></article>';
+          + (live && src ? '<a class="src" href="' + src + '" aria-label="' + t + ' source on GitHub"><i class="fa-brands fa-github"></i></a>' : '')
+          + '</div></article>';
       }).join('');
       list.forEach(function (p, i) { setKey('side_' + i + '_d', p.description); });
     }
@@ -748,31 +606,36 @@
       var list = (d && d.groups) || [];
       if (!list.length) return;
       document.getElementById('toolkit').innerHTML = list.map(function (g, i) {
-        return '<div class="tool-group reveal"><h4><i class="' + icon(g.icon) + '"></i><span data-i18n="tool_' + i + '"></span></h4>'
-          + '<div class="chips">' + (g.chips || []).map(function (c) { return '<span>' + esc(c) + '</span>'; }).join('') + '</div></div>';
+        return '<div><dt><i class="' + icon(g.icon) + '"></i><span data-i18n="tool_' + i + '"></span></dt>'
+          + '<dd>' + (g.chips || []).map(esc).join(', ') + '</dd></div>';
       }).join('');
       list.forEach(function (g, i) { setKey('tool_' + i, g.title); });
     }
 
     function contact(d) {
       if (!d) return;
-      if (d.buttons && d.buttons.length) document.getElementById('contactBtns').innerHTML = d.buttons.map(function (b) {
+      if (d.buttons && d.buttons.length) var btns = d.buttons.map(function (b) {
         return '<a class="btn" href="' + url(b.url) + '"><i class="' + icon(b.icon) + '"></i>' + esc(b.label) + '</a>';
       }).join('');
+      if (btns) document.querySelectorAll('.contact-btns').forEach(function (el) { el.innerHTML = btns; });
       if (d.social && d.social.length) document.getElementById('socialList').innerHTML = d.social.map(function (s) {
         return '<li><a href="' + url(s.url) + '"><i class="' + icon(s.icon) + ' s-icon" aria-hidden="true"></i><span class="s-name">' + esc(s.name)
           + '</span><span class="s-handle">' + esc(s.handle) + '</span><i class="fa-solid fa-arrow-up-right-from-square s-go" aria-hidden="true"></i></a></li>';
       }).join('');
     }
 
-    var started = false;
-    var show = function () { if (!started) { started = true; startReveal(); } };
-    setTimeout(show, 1200);   // never keep the page hidden for long if the files are slow
-    var renderers = { texts: texts, projects: projects, toolkit: toolkit, contact: contact };
+    function settings(d) {   // "hidden" lists the data-part names that are switched off
+      var off = (d && d.hidden) || [];
+      document.querySelectorAll('[data-part]').forEach(function (el) { el.hidden = off.indexOf(el.dataset.part) !== -1; });
+    }
+
+    var show = function () { root.classList.add('ready'); };
+    setTimeout(show, 1200);   // never keep the texts hidden for long if the files are slow
+    var renderers = { texts: texts, projects: projects, toolkit: toolkit, contact: contact, settings: settings };
     SITE.setKey = setKey; SITE.md = md; SITE.plain = plain;
     SITE.render = function (name) {   // re-draws one content file (or all) from SITE.data
       (name ? [name] : Object.keys(renderers)).forEach(function (n) { if (SITE.data[n]) renderers[n](SITE.data[n]); });
-      applyLang(); externalLinks(); startReveal();
+      applyLang(); externalLinks();
       if (SITE.onRender) SITE.onRender();
     };
     var safe = function (name) {
@@ -780,9 +643,9 @@
         .catch(function (e) { console.warn('content', e); });
     };
     Promise.all(Object.keys(renderers).map(safe))
-      .then(function () { applyLang(); externalLinks(); startReveal(); started = true; });
+      .then(function () { applyLang(); externalLinks(); show(); });
 
-    // Live editing: abdulsametacikgoz.com/?edit opens the editor (saving needs the owner's GitHub key).
+    // Live editing: abdulsametacikgoz.com/?edit opens the editor (saving needs the owner's GitHub sign-in).
     if (/[?&]edit\b/.test(location.search)) {
       var ed = document.createElement('script'); ed.src = '/admin/editor.js'; document.body.appendChild(ed);
     }

@@ -16,53 +16,31 @@
 </script>
 <title>Page not found · Abdulsamet Açıkgöz</title>
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#0e1014" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#f4efe5" media="(prefers-color-scheme: light)">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230e1014'/%3E%3Cg color='%23d4ad57'%3E%3Cpath d='M48.7 12.1A26 26 0 1 0 57.6 27.5' fill='none' stroke='currentColor' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='55' cy='19.6' r='2.9' fill='currentColor'/%3E%3CclipPath id='c'%3E%3Crect width='64' height='43.5'/%3E%3C/clipPath%3E%3Cg clip-path='url(%23c)' fill='none' stroke='currentColor' stroke-width='3.3' stroke-miterlimit='10'%3E%3Cpath d='M15.6 46 25 22l9.4 24M29.6 46 39 22l9.4 24M19.7 35.5h10.6M33.7 35.5h10.6'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E">
+<meta name="theme-color" content="#14171c" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231a1f29'/%3E%3Cg color='%23ffffff'%3E%3Cpath d='M48.7 12.1A26 26 0 1 0 57.6 27.5' fill='none' stroke='currentColor' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='55' cy='19.6' r='2.9' fill='currentColor'/%3E%3CclipPath id='c'%3E%3Crect width='64' height='43.5'/%3E%3C/clipPath%3E%3Cg clip-path='url(%23c)' fill='none' stroke='currentColor' stroke-width='3.3' stroke-miterlimit='10'%3E%3Cpath d='M15.6 46 25 22l9.4 24M29.6 46 39 22l9.4 24M19.7 35.5h10.6M33.7 35.5h10.6'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400..700&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg: #f4efe5; --card: #fbf8f2; --text: #1b1e25; --muted: #686c75;
-    --line: #ddd4c3; --accent: #7d5f19; --accent-soft: rgba(168,130,44,.14);
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --bg: #0e1014; --card: #171a21; --text: #ece8df; --muted: #9a9ea8;
-      --line: #262a33; --accent: #d4ad57; --accent-soft: rgba(212,173,87,.12);
-    }
-  }
-  :root[data-theme="dark"] {
-    --bg: #0e1014; --card: #171a21; --text: #ece8df; --muted: #9a9ea8;
-    --line: #262a33; --accent: #d4ad57; --accent-soft: rgba(212,173,87,.12);
-  }
+  :root { --bg: #ffffff; --text: #1a1f29; --muted: #5a6272; --line: #dfe3e8; --accent: #1d4f91; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #14171c; --text: #e9ecf0; --muted: #a2aab7; --line: #2d333d; --accent: #8db8f0; } }
+  :root[data-theme="dark"] { --bg: #14171c; --text: #e9ecf0; --muted: #a2aab7; --line: #2d333d; --accent: #8db8f0; }
   * { box-sizing: border-box; margin: 0; }
-  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-  body {
-    min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; padding: 32px 20px;
-    font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
-    background: radial-gradient(circle at 50% 32%, var(--accent-soft), transparent min(420px, 70vw)), var(--bg);
-    color: var(--text); line-height: 1.6; -webkit-font-smoothing: antialiased; text-align: center;
-  }
-  main { max-width: 30rem; }
-  .mark { width: 88px; height: 88px; margin: 0 auto 28px; color: var(--accent); }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  body { min-height: 100vh; min-height: 100dvh; display: grid; align-content: center; padding: 40px 20px; background: var(--bg); color: var(--text); font: 400 1.08rem/1.6 Onest, system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
+  main { width: min(640px, 100%); margin: 0 auto; }
+  .mark { width: 76px; height: 76px; margin-bottom: 28px; }
   .mark .ring { stroke-dasharray: 100; stroke-dashoffset: 100; animation: draw 1.4s .2s ease-out forwards; }
   .mark circle, .mark .ltr { opacity: 0; animation: fade .5s 1.2s forwards; }
   @keyframes draw { to { stroke-dashoffset: 0; } }
   @keyframes fade { to { opacity: 1; } }
-  .code { font-size: .8rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
-  h1 { font-family: Fraunces, Georgia, serif; font-optical-sizing: auto; font-weight: 600; font-size: clamp(2rem, 7vw, 2.8rem); line-height: 1.1; letter-spacing: -.015em; margin: 10px 0 14px; text-wrap: balance; }
-  p { text-wrap: pretty; }
-  p { color: var(--muted); }
-  .cta { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 30px; }
-  .btn {
-    display: inline-flex; align-items: center; gap: 10px; padding: 12px 20px; border-radius: 999px;
-    font-weight: 600; font-size: .95rem; text-decoration: none; border: 1px solid var(--line);
-    background: var(--card); color: var(--text); transition: transform .15s, border-color .15s, background .15s;
-  }
-  .btn:hover { transform: translateY(-2px); border-color: var(--accent); }
-  .btn.primary { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .code, p { color: var(--muted); }
+  h1 { font-weight: 700; font-size: clamp(2.2rem, 6vw, 3.6rem); line-height: 1.06; letter-spacing: -.035em; margin: 6px 0 16px; text-wrap: balance; }
+  .cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+  .btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; border: 1px solid var(--line); border-radius: 10px; color: inherit; font-weight: 600; text-decoration: none; transition: border-color .15s, background .15s; }
+  .btn:hover { border-color: var(--text); }
+  .btn.primary { background: var(--text); border-color: var(--text); color: var(--bg); }
   .btn.primary:hover { background: var(--accent); border-color: var(--accent); }
   [lang="en"] .tr, [lang="tr"] .en { display: none; }
   @media (prefers-reduced-motion: reduce) {

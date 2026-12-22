@@ -1,14 +1,15 @@
 // Live editor for abdulsametacikgoz.com — loaded only when the page is opened with ?edit.
-// Click a text on the page to change it; lists (projects, toolkit, contact) are edited in the side panel.
-// "Kaydet" writes content/*.json to GitHub after the owner signs in with GitHub; GitHub Pages then republishes.
+// Click a text on the page to change it. The side panel edits lists (projects, toolkit, contact), replaces the photo
+// and the CV files, switches sections on and off, and goes back to an earlier save.
+// "Kaydet" makes one commit with everything that changed, after the owner signs in with GitHub; GitHub Pages then republishes.
 (function () {
   'use strict';
   var REPO = 'sametackgz41/sametackgz41.github.io', BRANCH = 'main';
-  var API = 'https://api.github.com/repos/' + REPO + '/contents/';
-  var FILES = ['texts', 'projects', 'toolkit', 'contact'];
+  var API = 'https://api.github.com/repos/' + REPO;
+  var FILES = ['texts', 'projects', 'toolkit', 'contact', 'settings'];
   var KEY_STORE = 'site-editor-session', AUTH_ORIGIN = 'https://auth.abdulsametacikgoz.com';
   var SITE = window.SITE, root = document.documentElement;
-  var shas = {}, dirty = {}, uploads = {}, token = '', canSave = false;
+  var shas = {}, dirty = {}, uploads = {}, token = '', canSave = false, rev = 0, busy = false;
 
   // ---------- small helpers ----------
   var $ = function (s, el) { return (el || document).querySelector(s); };
@@ -48,10 +49,10 @@
     return new TextDecoder().decode(Uint8Array.from(bin, function (c) { return c.charCodeAt(0); }));
   };
   var gh = function (path, opts) {
-    opts = opts || {};
+    opts = opts || {}; opts.cache = 'no-store';   // GitHub lets browsers reuse answers for a minute; saving needs the newest
     opts.headers = { Accept: 'application/vnd.github+json', Authorization: 'Bearer ' + token };
     if (opts.body) opts.headers['Content-Type'] = 'application/json';
-    return fetch(path.indexOf('http') === 0 ? path : API + path, opts).then(function (r) {
+    return fetch(API + path, opts).then(function (r) {
       return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) { var e = new Error(j.message || r.status); e.status = r.status; throw e; } return j; });
     });
   };
@@ -59,19 +60,19 @@
 
   // ---------- styles ----------
   document.head.appendChild(h('style', { text: [
-    '.ed-on{outline:1px dashed color-mix(in srgb,var(--accent) 55%,transparent);outline-offset:3px;border-radius:4px;cursor:text}',
-    '.ed-on:hover{outline-style:solid}.ed-on:focus{outline:2px solid var(--accent);background:var(--accent-soft)}',
-    '.js .reveal{opacity:1!important;transform:none!important;transition:none!important}',
+    '.ed-on{outline:1px dashed color-mix(in srgb,currentColor 60%,transparent);outline-offset:3px;border-radius:4px;cursor:text}',
+    '.ed-on:hover{outline-style:solid}.ed-on:focus{outline:2px solid currentColor;background:var(--accent-soft)}',
+    '.side .go::after{display:none}',   // cards are one big link; while editing, their texts must be clickable
     '.ed-bar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:100;width:max-content;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;',
-    'max-width:calc(100% - 32px);padding:8px 8px 8px 16px;border-radius:999px;background:var(--text);color:var(--bg);box-shadow:0 12px 40px -8px rgba(0,0,0,.5);font:500 .88rem Inter,system-ui,sans-serif}',
+    'max-width:calc(100% - 32px);padding:8px 8px 8px 16px;border-radius:999px;background:var(--text);color:var(--bg);box-shadow:0 12px 40px -8px rgba(0,0,0,.5);font:500 .88rem Onest,system-ui,sans-serif}',
     '.ed-bar b{font-weight:600}.ed-bar .ed-hint{opacity:.75}',
     '@media (max-width:720px){.ed-bar .ed-hint{display:none}.ed-bar{padding-left:12px;gap:6px;border-radius:22px}}',
     '@media (min-width:900px){.ed-panel-open .ed-bar{left:calc((100% - 420px) / 2)}}',
     '@media (max-width:899px){.ed-panel-open .ed-bar{display:none}}',
-    '.ed-btn{border:0;border-radius:999px;padding:8px 14px;font:600 .85rem Inter,system-ui,sans-serif;cursor:pointer;background:color-mix(in srgb,var(--bg) 18%,transparent);color:inherit}',
-    '.ed-btn:hover{background:color-mix(in srgb,var(--bg) 30%,transparent)}.ed-btn.ed-main{background:var(--accent);color:#111}.ed-btn:disabled{opacity:.45;cursor:default}',
+    '.ed-btn{border:0;border-radius:999px;padding:8px 14px;font:600 .85rem Onest,system-ui,sans-serif;cursor:pointer;background:color-mix(in srgb,var(--bg) 18%,transparent);color:inherit}',
+    '.ed-btn:hover{background:color-mix(in srgb,var(--bg) 30%,transparent)}.ed-btn.ed-main{background:var(--accent);color:var(--bg)}.ed-btn:disabled{opacity:.45;cursor:default}',
     '.ed-panel{position:fixed;top:0;right:0;bottom:0;z-index:101;width:min(420px,100%);overflow:auto;background:var(--card);color:var(--text);border-left:1px solid var(--line);',
-    'box-shadow:-20px 0 50px -20px rgba(0,0,0,.4);padding:20px 18px 120px;font:14px/1.5 Inter,system-ui,sans-serif}',
+    'box-shadow:-20px 0 50px -20px rgba(0,0,0,.4);padding:20px 18px 120px;font:14px/1.5 Onest,system-ui,sans-serif}',
     '.ed-panel[hidden],.ed-modal[hidden]{display:none}.ed-panel h3{font-size:1.1rem;margin:0 0 12px;display:flex;justify-content:space-between;align-items:center}',
     '.ed-tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}.ed-tabs button{border:1px solid var(--line);background:none;color:var(--text);border-radius:999px;padding:6px 12px;cursor:pointer;font:inherit}',
     '.ed-tabs button.on{background:var(--accent-soft);border-color:var(--accent)}',
@@ -80,17 +81,19 @@
     '.ed-item-head span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}',
     '.ed-mini{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:8px;min-width:30px;height:30px;cursor:pointer;font:inherit}',
     '.ed-mini:hover{border-color:var(--accent)}',
+    '.ed-panel .ed-note{color:var(--muted);font-size:.82rem;margin:0 0 12px}.ed-panel a{color:var(--accent);font-weight:500}.ed-panel .ed-wide{padding:0 12px}.ed-item .ed-note:last-child{margin:0}.ed-item .ed-wide{margin-top:8px}.ed-item-head .ed-wide{margin-top:0}',
     '.ed-panel label{display:block;font-size:.78rem;color:var(--muted);margin:8px 0 3px}',
     '.ed-panel input,.ed-panel textarea,.ed-modal input{width:100%;box-sizing:border-box;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit}',
-    '.ed-panel textarea{min-height:70px;resize:vertical}.ed-add{width:100%;padding:10px;border-radius:12px;border:1px dashed var(--accent);background:none;color:var(--accent);font:600 .9rem Inter,sans-serif;cursor:pointer}',
+    '.ed-panel .ed-check{display:flex;align-items:center;gap:12px;min-height:48px;margin:0;border-bottom:1px solid var(--line);font-size:.95rem;color:var(--text);cursor:pointer}.ed-panel .ed-check input{width:20px;height:20px;accent-color:var(--accent)}',
+    '.ed-panel textarea{min-height:70px;resize:vertical}.ed-add{width:100%;padding:10px;border-radius:12px;border:1px dashed var(--accent);background:none;color:var(--accent);font:600 .9rem Onest,sans-serif;cursor:pointer}',
     '.ed-modal{position:fixed;inset:0;z-index:102;display:grid;place-items:center;padding:16px;background:rgba(0,0,0,.55)}',
-    '.ed-card{width:min(520px,100%);max-height:100%;overflow:auto;background:var(--card);color:var(--text);border-radius:20px;padding:22px;font:14px/1.6 Inter,system-ui,sans-serif;box-shadow:var(--shadow)}',
+    '.ed-card{width:min(520px,100%);max-height:100%;overflow:auto;background:var(--card);color:var(--text);border-radius:20px;padding:22px;font:14px/1.6 Onest,system-ui,sans-serif;box-shadow:var(--shadow)}',
     '.ed-card h3{font-size:1.15rem;margin:0 0 8px}.ed-card ol{padding-left:20px;margin:8px 0 12px}.ed-card li{margin:3px 0}.ed-card a{color:var(--accent)}',
     '.ed-card .ed-row{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:14px}',
-    '.ed-card .ed-btn{background:var(--bg-2);color:var(--text)}.ed-card .ed-btn.ed-main{background:var(--accent);color:#111}',
+    '.ed-card .ed-btn{background:var(--bg-2);color:var(--text)}.ed-card .ed-btn.ed-main{background:var(--accent);color:var(--bg)}',
     '.ed-err{color:#d9534f;font-size:.85rem;min-height:1.2em;margin-top:6px}',
     '.ed-toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);z-index:103;background:var(--card);color:var(--text);border:1px solid var(--line);',
-    'border-radius:12px;padding:10px 16px;box-shadow:var(--shadow);font:500 .9rem Inter,sans-serif;max-width:calc(100% - 32px)}'
+    'border-radius:12px;padding:10px 16px;box-shadow:var(--shadow);font:500 .9rem Onest,sans-serif;max-width:calc(100% - 32px)}'
   ].join('') }));
 
   var toastTimer;
@@ -107,10 +110,17 @@
     tmp.innerHTML = html.replace(/<\/?(strong|b)\b[^>]*>/gi, '**').replace(/<br\s*\/?>/gi, ' ');
     return tmp.textContent.replace(/\*\*\*\*/g, '').replace(/ /g, ' ').replace(/\s*\n\s*/g, ' ');
   }
-  function markDirty(file) { dirty[file] = true; updateBar(); }
+  function markDirty(file) { dirty[file] = ++rev; updateBar(); }
+  // Images picked for a project count only while a project still uses them; the photo and CVs always do.
+  function pendingUploads() {
+    var used = JSON.stringify(SITE.data);
+    return Object.keys(uploads).filter(function (p) { return !uploads[p].saved && (uploads[p].label || used.indexOf(p) !== -1); });
+  }
+  function pendingCount() {
+    return Object.keys(dirty).length + pendingUploads().filter(function (p) { return uploads[p].label; }).length;
+  }
 
   function bind() {
-    document.querySelectorAll('.reveal').forEach(function (e) { e.classList.add('in'); });
     document.querySelectorAll('[data-i18n],[data-i18n-html]').forEach(function (el) {
       var key = el.dataset.i18n || el.dataset.i18nHtml;
       if (!SITE.refs[key] || el.dataset.edBound) return;
@@ -180,6 +190,18 @@
       blank: { name: 'Yeni', handle: '@', icon: 'fa-brands fa-instagram', url: 'https://' },
       fields: [['name', 'Platform'], ['handle', 'Kullanıcı adı'], ['icon', 'Simge, ör. fa-brands fa-instagram'], ['url', 'Bağlantı']] }
   };
+  // Fixed files: a new one replaces the old one under the same address.
+  var ASSETS = [
+    { path: '/assets/avatar.jpg', label: 'Fotoğraf', name: 'photo', kind: 'photo' },
+    { path: '/assets/Abdulsamet-Acikgoz-CV-TR.pdf', label: 'CV (Türkçe)', name: 'cv-tr', kind: 'pdf' },
+    { path: '/assets/Abdulsamet-Acikgoz-CV-EN.pdf', label: 'CV (English)', name: 'cv-en', kind: 'pdf' }
+  ];
+  var PARTS = [['cv', 'CV indir butonu'], ['gallery', 'Kinmichi ekran görüntüleri'], ['side', 'Küçük projeler'], ['education', 'Eğitim'],
+    ['tools', 'Kullandığım araçlar'], ['languages', 'Diller'], ['interests', 'İlgi alanları'], ['location', 'Konum']];
+  var EXTRA = { files: ['Dosyalar', drawFiles], parts: ['Bölümler', drawParts], history: ['Geçmiş', drawHistory] };
+  var NAMES = { texts: 'yazılar', projects: 'projeler', toolkit: 'araçlar', contact: 'iletişim', settings: 'bölümler', photo: 'fotoğraf', 'cv-tr': 'Türkçe CV', 'cv-en': 'İngilizce CV' };
+  var MARK = ' from the live editor';   // ends the commit messages this editor writes
+
   var panelTab = 'projects', renderTimer;
   var panel = h('aside', { class: 'ed-panel', hidden: '', 'aria-label': 'Liste düzenleyici' });
   document.body.appendChild(panel);
@@ -190,14 +212,15 @@
   }
 
   function drawPanel() {
+    panel.innerHTML = '';
+    panel.appendChild(h('h3', {}, ['Siteyi düzenle', h('button', { class: 'ed-mini', 'aria-label': 'Kapat', text: '✕', onclick: function () { panel.hidden = true; updateBar(); } })]));
+    panel.appendChild(h('div', { class: 'ed-tabs' }, Object.keys(LISTS).concat(Object.keys(EXTRA)).map(function (k) {
+      return h('button', { class: k === panelTab ? 'on' : '', text: LISTS[k] ? LISTS[k].label : EXTRA[k][0], onclick: function () { panelTab = k; drawPanel(); } });
+    })));
+    if (EXTRA[panelTab]) { EXTRA[panelTab][1](); return; }
     var cfg = LISTS[panelTab], data = SITE.data[cfg.file] || (SITE.data[cfg.file] = {});
     var list = data[cfg.path] || (data[cfg.path] = []);
-    panel.innerHTML = '';
-    panel.appendChild(h('h3', {}, ['Listeleri düzenle', h('button', { class: 'ed-mini', 'aria-label': 'Kapat', text: '✕', onclick: function () { panel.hidden = true; updateBar(); } })]));
-    panel.appendChild(h('div', { class: 'ed-tabs' }, Object.keys(LISTS).map(function (k) {
-      return h('button', { class: k === panelTab ? 'on' : '', text: LISTS[k].label, onclick: function () { panelTab = k; drawPanel(); } });
-    })));
-    panel.appendChild(h('p', { style: 'color:var(--muted);font-size:.82rem;margin:0 0 12px', text: 'Değişiklikler sayfada hemen görünür. Simge adları: fontawesome.com/search (ücretsiz olanlar).' }));
+    note('Değişiklikler sayfada hemen görünür. Simge adları: fontawesome.com/search (ücretsiz olanlar).');
     var changed = function () { markDirty(cfg.file); rerender(cfg.file); };
     list.forEach(function (item, i) {
       var head = h('span', { text: getIn(item, cfg.title) || '(adsız)' });
@@ -224,7 +247,9 @@
           file.addEventListener('change', function () {
             var f0 = file.files[0]; if (!f0) return;
             if (f0.size > 3 * 1024 * 1024) { toast('Görsel 3 MB’tan küçük olmalı.'); return; }
-            var name = '/assets/' + f0.name.toLowerCase().replace(/[^a-z0-9.]+/g, '-').replace(/^-+/, '');
+            // A name of its own, so it can never replace the photo or another project's image.
+            var name = '/assets/proje-' + f0.name.toLowerCase().replace(/\.[^.]*$/, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40)
+              + '-' + Date.now().toString(36) + '.' + f0.type.replace('image/', '').replace('jpeg', 'jpg');
             var rd = new FileReader();
             rd.onload = function () {
               uploads[name] = { preview: rd.result, b64: String(rd.result).split(',')[1] };
@@ -240,6 +265,99 @@
     panel.appendChild(h('button', { class: 'ed-add', text: '+ ' + cfg.add, onclick: function () {
       list.push(JSON.parse(JSON.stringify(cfg.blank))); changed(); drawPanel(); panel.scrollTop = panel.scrollHeight;
     } }));
+  }
+
+  function note(text) { panel.appendChild(h('p', { class: 'ed-note', text: text })); }
+
+  function readAsDataUrl(blob) {
+    return new Promise(function (resolve, reject) {
+      var rd = new FileReader();
+      rd.onload = function () { resolve(rd.result); }; rd.onerror = function () { reject(new Error('Dosya okunamadı.')); };
+      rd.readAsDataURL(blob);
+    });
+  }
+  // Redraws the photo as a JPEG of at most 1200 px. That also drops hidden data such as where it was taken.
+  function shrinkPhoto(file) {
+    return createImageBitmap(file).then(function (bmp) {
+      var k = Math.min(1, 1200 / Math.max(bmp.width, bmp.height)), c = document.createElement('canvas');
+      c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+      var x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(bmp, 0, 0, c.width, c.height);
+      return c.toDataURL('image/jpeg', .88);
+    }, function () { throw new Error('Bu dosya bir fotoğraf olarak açılamadı. JPG ya da PNG dene.'); });
+  }
+  function checkPdf(file) {
+    if (file.size > 5 * 1024 * 1024) return Promise.reject(new Error('CV 5 MB’tan küçük olmalı.'));
+    return file.slice(0, 5).text().then(function (t) {
+      if (t !== '%PDF-') throw new Error('CV için PDF dosyası seçmelisin.');
+      return readAsDataUrl(file);
+    });
+  }
+  function showPhoto() {
+    var up = uploads[ASSETS[0].path], img = $('#avatar');
+    if (img) img.src = up ? up.preview : ASSETS[0].path;
+  }
+
+  function drawFiles() {
+    note('Yeni dosya eskisinin yerine geçer. Kaydettikten sonra sitede görünmesi 10 dakikayı bulabilir. Yüklediğin dosyayı herkes açabilir; CV’de telefon ya da açık adres olmasın.');
+    ASSETS.forEach(function (a) {
+      var up = uploads[a.path];
+      var file = h('input', { type: 'file', 'aria-label': a.label, accept: a.kind === 'pdf' ? 'application/pdf,.pdf' : 'image/*' });
+      file.addEventListener('change', function () {
+        var f = file.files[0]; if (!f) return;
+        (a.kind === 'pdf' ? checkPdf(f) : shrinkPhoto(f)).then(function (url) {
+          uploads[a.path] = { preview: url, b64: url.split(',')[1], label: a.name, file: f.name };
+          if (a.kind === 'photo') showPhoto();
+          updateBar(); if (panelTab === 'files') drawPanel();
+        }).catch(function (e) { file.value = ''; toast(e.message, 5000); });
+      });
+      panel.appendChild(h('div', { class: 'ed-item' }, [
+        h('div', { class: 'ed-item-head' }, [h('span', { text: a.label }), h('a', { href: a.path, target: '_blank', rel: 'noopener', text: 'Şu ankini aç' })]),
+        up ? h('p', { class: 'ed-note', text: 'Kaydedilmeyi bekliyor: ' + up.file }) : null,
+        file,
+        up ? h('button', { class: 'ed-mini ed-wide', text: 'Vazgeç', onclick: function () { delete uploads[a.path]; showPhoto(); updateBar(); drawPanel(); } }) : null
+      ]));
+    });
+  }
+
+  function drawParts() {
+    note('Kapattığın bölüm sitede görünmez ama silinmez. Yazısı GitHub’daki dosyalarda durur, o yüzden gizli bilgi saklamak için kullanma.');
+    var data = SITE.data.settings || (SITE.data.settings = {});
+    PARTS.forEach(function (p) {
+      var box = h('input', { type: 'checkbox' });
+      box.checked = (data.hidden || []).indexOf(p[0]) === -1;
+      box.addEventListener('change', function () {
+        data.hidden = (data.hidden || []).filter(function (x) { return x !== p[0]; });
+        if (!box.checked) data.hidden.push(p[0]);
+        markDirty('settings'); SITE.render('settings');
+      });
+      panel.appendChild(h('label', { class: 'ed-check' }, [box, h('span', { text: p[1] })]));
+    });
+  }
+
+  function drawHistory() {
+    if (!canSave) {
+      note('Eski kayıtlarını görmek için GitHub ile giriş yap.');
+      panel.appendChild(h('button', { class: 'ed-add', text: 'Giriş yap', onclick: function () { askLogin(); } }));
+      return;
+    }
+    note('Bir kaydı geri aldığında site o kayıttan önceki haline döner; ondan sonraki kayıtlar da geri alınır. Geçmiş silinmez, geri almayı da geri alabilirsin.');
+    var box = panel.appendChild(h('div', {}, [h('p', { class: 'ed-note', text: 'Yükleniyor…' })]));
+    gh('/commits?sha=' + BRANCH + '&per_page=20').then(function (list) {
+      // Stop at the first commit made outside this editor, so going back never undoes work on the site's code or content.
+      var end = list.findIndex(function (c) { return c.commit.message.slice(-MARK.length) !== MARK || c.parents.length !== 1; });
+      var mine = end === -1 ? list : list.slice(0, end);
+      box.innerHTML = '';
+      if (!mine.length) box.appendChild(h('p', { class: 'ed-note', text: 'Geri alınabilecek bir kayıt yok.' }));
+      mine.forEach(function (c) {
+        var msg = c.commit.message.slice(0, -MARK.length), undo = /^Go back/.test(msg);
+        var what = undo ? 'Geri alma' : msg.replace(/^Update /, '').split(', ').map(function (n) { return NAMES[n] || n; }).join(', ');
+        var when = new Date(c.commit.committer.date).toLocaleString('tr-TR', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
+        box.appendChild(h('div', { class: 'ed-item' }, [
+          h('div', { class: 'ed-item-head' }, [h('span', { text: when }), h('button', { class: 'ed-mini ed-wide', text: 'Geri al', onclick: function () { goBack(c, list[0].sha, when); } })]),
+          h('p', { class: 'ed-note', text: what })
+        ]));
+      });
+    }).catch(function (e) { box.innerHTML = ''; box.appendChild(h('p', { class: 'ed-note', text: 'Geçmiş yüklenemedi: ' + e.message })); if (e.status === 401) failed(e); });
   }
 
   // ---------- GitHub sign-in ----------
@@ -271,7 +389,7 @@
       btn.disabled = true; err.textContent = 'GitHub penceresi açıldı…';
       signIn().then(function (r) {
         err.textContent = 'Kontrol ediliyor…';
-        return connect(r.token, Object.keys(dirty).length > 0).then(function () {
+        return connect(r.token, pendingCount() > 0).then(function () {
           store.set(r.token, r.expires_in); modal.hidden = true;
         });
       }).catch(function (e) { err.textContent = e.message; }).then(function () { btn.disabled = false; });
@@ -288,22 +406,28 @@
     modal.hidden = false; setTimeout(function () { btn.focus(); }, 50);
   }
 
+  // Reads the newest content files and remembers their versions. With keepEdits, files that have unsaved edits stay as
+  // they are, together with the version those edits were based on (so a save can still notice someone else's change).
+  function load(keepEdits) {
+    return Promise.all(FILES.map(function (f) {
+      return gh('/contents/content/' + f + '.json?ref=' + BRANCH).then(function (j) {
+        if (keepEdits && dirty[f]) { shas[f] = shas[f] || j.sha; return; }
+        shas[f] = j.sha; SITE.data[f] = JSON.parse(b64decode(j.content));
+      });
+    })).then(function () { if (!keepEdits) { dirty = {}; uploads = {}; } SITE.render(); });
+  }
+
   // Checks access, then loads the newest content straight from GitHub (the live site can lag a minute behind).
   // When signing in again in the middle of editing, unsaved edits are kept and only the file versions are refreshed.
   function connect(key, keepEdits) {
     token = key;
-    return gh('https://api.github.com/repos/' + REPO).then(function (repo) {
+    return gh('').then(function (repo) {
       if (!repo.permissions || !repo.permissions.push) throw new Error('Bu hesabın siteye yazma izni yok.');
-      return Promise.all(FILES.map(function (f) {
-        return gh('content/' + f + '.json?ref=' + BRANCH).then(function (j) {
-          shas[f] = j.sha;
-          if (!keepEdits) SITE.data[f] = JSON.parse(b64decode(j.content));
-        });
-      }));
+      return load(keepEdits);
     }).then(function () {
       canSave = true;
-      if (!keepEdits) { dirty = {}; SITE.render(); }
-      updateBar(); toast(keepEdits ? 'Giriş yapıldı. Değişikliklerin duruyor.' : 'Giriş yapıldı. En güncel içerik yüklendi.');
+      updateBar(); if (!panel.hidden) drawPanel();
+      toast(keepEdits ? 'Giriş yapıldı. Değişikliklerin duruyor.' : 'Giriş yapıldı. En güncel içerik yüklendi.');
     }, function (e) {
       token = ''; canSave = false;
       throw new Error(e.status === 401 ? 'Giriş geçersiz ya da süresi dolmuş, tekrar giriş yap.' : e.status === 404 ? 'Bu hesap siteyi göremiyor. GitHub uygulaması bu depoya kurulu mu?' : 'Bağlanılamadı: ' + e.message);
@@ -311,60 +435,102 @@
   }
 
   // ---------- saving ----------
+  function head() {   // newest commit of the site and the version (sha) of every file in it
+    return gh('/git/ref/heads/' + BRANCH).then(function (r) { return filesAt(r.object.sha); });
+  }
+  function filesAt(commit) {
+    return gh('/git/commits/' + commit).then(function (c) {
+      return gh('/git/trees/' + c.tree.sha + '?recursive=1').then(function (t) {
+        if (t.truncated) throw new Error('Dosya listesi eksik geldi.');
+        var files = {};
+        t.tree.forEach(function (x) { if (x.type === 'blob') files[x.path] = x.sha; });
+        return { commit: commit, tree: c.tree.sha, files: files };
+      });
+    });
+  }
+  function clash() { var e = new Error('clash'); e.status = 409; return e; }
+  // One commit for all changed files. Never forced: if the site moved on meanwhile, GitHub refuses it and nothing changes.
+  function commit(base, changed, message) {
+    return gh('/git/trees', { method: 'POST', body: JSON.stringify({ base_tree: base.tree, tree: Object.keys(changed).map(function (p) {
+      return { path: p, mode: '100644', type: 'blob', sha: changed[p] };
+    }) }) }).then(function (t) {
+      return gh('/git/commits', { method: 'POST', body: JSON.stringify({ message: message + MARK, tree: t.sha, parents: [base.commit] }) });
+    }).then(function (c) {
+      return gh('/git/refs/heads/' + BRANCH, { method: 'PATCH', body: JSON.stringify({ sha: c.sha, force: false }) });
+    });
+  }
+  function failed(e) {
+    if (e.status === 401) { store.clear(); token = ''; canSave = false; askLogin('Girişin süresi dolmuş. Tekrar giriş yap; değişikliklerin duruyor.'); return; }
+    toast(e.status === 409 || e.status === 422
+      ? 'Site bu arada başka yerden değişmiş, hiçbir şey kaydedilmedi. Yazdıklarını kopyala, sayfayı yenileyip tekrar dene.'
+      : 'Olmadı, hiçbir şey kaydedilmedi: ' + e.message, 9000);
+  }
+
   function save() {
-    var files = Object.keys(dirty);
-    if (!files.length) return;
+    if (busy || !pendingCount()) return;
     if (!canSave) { askLogin(); return; }
-    var btn = $('#edSave'); btn.disabled = true; btn.textContent = 'Kaydediliyor…';
-    var used = Object.keys(uploads).filter(function (p) { return JSON.stringify(SITE.data).indexOf(p) !== -1; });
-    var chain = Promise.resolve();
-    used.forEach(function (p) {
-      chain = chain.then(function () {
-        var path = p.replace(/^\//, '');
-        return gh(path + '?ref=' + BRANCH).then(function (j) { return j.sha; }, function () { return undefined; }).then(function (sha) {
-          return gh(path, { method: 'PUT', body: JSON.stringify({ message: 'Upload ' + path + ' from the live editor', content: uploads[p].b64, branch: BRANCH, sha: sha }) });
-        }).then(function () { delete uploads[p]; });
+    busy = true; updateBar();
+    var files = Object.keys(dirty), ups = pendingUploads(), revs = Object.assign({}, dirty), sent = {}, changed = {}, base;
+    var bodies = {};   // taken now, so typing while it saves stays unsaved instead of getting lost
+    files.forEach(function (f) { bodies['content/' + f + '.json'] = b64encode(JSON.stringify(SITE.data[f], null, 2) + '\n'); });
+    ups.forEach(function (p) { sent[p] = uploads[p]; bodies[p.slice(1)] = uploads[p].b64; });
+    head().then(function (b) {
+      base = b;
+      if (files.some(function (f) { return b.files['content/' + f + '.json'] !== shas[f]; })) throw clash();
+      return Promise.all(Object.keys(bodies).map(function (p) {
+        return gh('/git/blobs', { method: 'POST', body: JSON.stringify({ content: bodies[p], encoding: 'base64' }) }).then(function (r) { changed[p] = r.sha; });
+      }));
+    }).then(function () {
+      var names = files.concat(ups.map(function (p) { return uploads[p] && uploads[p].label; }).filter(Boolean));
+      return commit(base, changed, 'Update ' + names.join(', '));
+    }).then(function () {
+      files.forEach(function (f) { shas[f] = changed['content/' + f + '.json']; if (dirty[f] === revs[f]) delete dirty[f]; });
+      ups.forEach(function (p) { if (uploads[p] === sent[p]) { if (sent[p].label) delete uploads[p]; else sent[p].saved = true; } });
+      toast('Kaydedildi ✓ Birkaç dakika içinde sitede görünür.', 6000);
+    }).catch(failed).then(function () { busy = false; updateBar(); if (!panel.hidden && EXTRA[panelTab]) drawPanel(); });
+  }
+
+  // Puts the content and asset files back to how they were just before the given save, as a new commit.
+  function goBack(c, seen, when) {
+    if (busy) return;
+    if (pendingCount()) { toast('Önce bekleyen değişikliklerini kaydet ya da sayfayı yenileyip onlardan vazgeç.', 6000); return; }
+    if (!confirm('Site ' + when + ' kaydından önceki haline dönsün mü? Bu kayıt ve sonrakiler geri alınır.')) return;
+    busy = true; updateBar();
+    Promise.all([head(), filesAt(c.parents[0].sha)]).then(function (r) {
+      var now = r[0], old = r[1], changed = {};
+      if (now.commit !== seen) throw clash();
+      Object.keys(old.files).forEach(function (p) {
+        if (/^(content|assets)\//.test(p) && old.files[p] !== now.files[p]) changed[p] = old.files[p];
       });
-    });
-    files.forEach(function (f) {
-      chain = chain.then(function () {
-        return gh('content/' + f + '.json', { method: 'PUT', body: JSON.stringify({
-          message: 'Update ' + f + ' from the live editor', branch: BRANCH, sha: shas[f],
-          content: b64encode(JSON.stringify(SITE.data[f], null, 2) + '\n')
-        }) }).then(function (j) { shas[f] = j.content.sha; delete dirty[f]; });
+      if (!Object.keys(changed).length) { toast('Site zaten o halde.'); return; }
+      return commit(now, changed, 'Go back to before ' + c.sha.slice(0, 7)).then(function () { return load(false); }).then(function () {
+        toast('Geri alındı ✓ Birkaç dakika içinde sitede görünür.', 6000);
       });
-    });
-    chain.then(function () {
-      toast('Kaydedildi ✓ 1-2 dakika içinde sitede görünür.', 6000);
-    }, function (e) {
-      toast(e.status === 409 || e.status === 422
-        ? 'Dosya bu arada başka yerden değişmiş. Sayfayı yenileyip tekrar dene (yazdıkların silinir, önce kopyala).'
-        : e.status === 401 ? 'Girişin süresi dolmuş; tekrar giriş yapınca değişikliklerin korunur.' : 'Kaydedilemedi: ' + e.message, 9000);
-      if (e.status === 401) { store.clear(); canSave = false; askLogin('Girişin süresi dolmuş. Tekrar giriş yap, sonra Kaydet\'e bas.'); }
-    }).then(function () { btn.disabled = false; updateBar(); });
+    }).catch(failed).then(function () { busy = false; updateBar(); if (!panel.hidden) drawPanel(); });
   }
 
   // ---------- toolbar ----------
   var bar = h('div', { class: 'ed-bar', role: 'toolbar', 'aria-label': 'Düzenleme modu' });
   document.body.appendChild(bar);
   function updateBar() {
-    var n = Object.keys(dirty).length;
+    var n = pendingCount();
     bar.innerHTML = '';
     bar.appendChild(h('span', {}, [h('b', { text: '✎ Düzenleme modu' }), h('span', { class: 'ed-hint', text: ' · ' + (lang() === 'tr' ? 'Türkçe' : 'English') + ' yazıları' })]));
-    bar.appendChild(h('button', { class: 'ed-btn', text: 'Listeler', onclick: function () { panel.hidden = !panel.hidden; if (!panel.hidden) drawPanel(); updateBar(); } }));
+    bar.appendChild(h('button', { class: 'ed-btn', text: 'Panel', onclick: function () { panel.hidden = !panel.hidden; if (!panel.hidden) drawPanel(); updateBar(); } }));
     bar.appendChild(h('button', { class: 'ed-btn', text: canSave ? 'Çıkış yap' : 'Giriş yap', title: canSave ? 'GitHub oturumunu bu sekmeden kapat' : 'GitHub ile giriş yap', onclick: function () {
+      if (busy) return;
       if (canSave) { store.clear(); token = ''; canSave = false; updateBar(); toast('Oturum kapatıldı.'); }
       else askLogin();
     } }));
     bar.appendChild(h('button', { class: 'ed-btn', text: 'Çık', onclick: function () {
       if (n && !confirm('Kaydedilmemiş değişiklikler silinecek. Çıkılsın mı?')) return;
-      dirty = {}; location.href = location.pathname;
+      dirty = {}; uploads = {}; location.href = location.pathname;
     } }));
-    bar.appendChild(h('button', { id: 'edSave', class: 'ed-btn ed-main', text: n ? 'Kaydet (' + n + ' dosya)' : 'Kaydedildi', onclick: save }));
-    bar.lastChild.disabled = !n;
+    bar.appendChild(h('button', { id: 'edSave', class: 'ed-btn ed-main', text: busy ? 'Kaydediliyor…' : n ? 'Kaydet (' + n + ' değişiklik)' : 'Kaydedildi', onclick: save }));
+    bar.lastChild.disabled = busy || !n;
     document.body.classList.toggle('ed-panel-open', !panel.hidden);
   }
-  addEventListener('beforeunload', function (e) { if (Object.keys(dirty).length) { e.preventDefault(); e.returnValue = ''; } });
+  addEventListener('beforeunload', function (e) { if (pendingCount()) { e.preventDefault(); e.returnValue = ''; } });
   // The TR/EN button re-labels the bar; texts already follow because applyLang reads the edited values.
   $('#langBtn').addEventListener('click', function () { setTimeout(updateBar, 0); });
 

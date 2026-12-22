@@ -1,0 +1,35 @@
+<!doctype html>
+<!-- Source of assets/Abdulsamet-Acikgoz-CV-TR.pdf and -EN.pdf. Open with ?tr or ?en and print to PDF (A4). -->
+<html lang="en"><head><meta charset="utf-8"><title>Abdulsamet Açıkgöz</title>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400..700&display=swap" rel="stylesheet">
+<style>
+@page{size:A4;margin:0}*{box-sizing:border-box;margin:0}
+body{width:210mm;height:296mm;padding:17mm 18mm;font:400 10.2pt/1.5 Onest,sans-serif;color:#1a1f29;background:#fff}
+a{color:#1d4f91;text-decoration:none}h1{font-size:27pt;line-height:1.1;letter-spacing:-.035em}
+.role{font-size:12pt;color:#5a6272;margin:2mm 0 3mm}.links{display:flex;flex-wrap:wrap;gap:1mm 6mm;font-size:9.6pt}
+section{display:grid;grid-template-columns:36mm 1fr;gap:6mm;border-top:1px solid #dfe3e8;padding-top:4.5mm;margin-top:5.5mm}
+h2{font-size:11pt;font-weight:600}h3{font-size:10.8pt;font-weight:600}.p+.p{margin-top:3.6mm}
+.m{color:#5a6272}.row{display:flex;justify-content:space-between;gap:6mm}.t{font-size:9.2pt;color:#5a6272}
+dl{display:grid;grid-template-columns:24mm 1fr;gap:1mm 4mm}dd{margin:0}dt{color:#5a6272}
+</style></head><body><script>
+const T={tr:{role:'Yönetim Bilişim Sistemleri öğrencisi',loc:'Kocaeli, Türkiye',
+s:['Kısaca','Eğitim','Projeler','Araçlar','Diller'],
+about:'Bursa Uludağ Üniversitesi’nde Yönetim Bilişim Sistemleri okuyorum. En çok yapay zekayla, özellikle insanlara zaman kazandıran araçlarla ilgileniyorum ve bir şeyler yaparak öğrenmeyi seviyorum. Kendimi geliştirebileceğim bir staj arıyorum; son sınıfta ya da daha önce başlayabilirim.',
+edu:['Yönetim Bilişim Sistemleri','Bursa Uludağ Üniversitesi','2. sınıf, tahmini mezuniyet 2029'],
+pr:['Tasarımından koduna kadar tek başıma geliştirdiğim Android alışkanlık uygulaması. Ana ekran widget’ları, Wear OS uygulaması ve 10 dil desteği var. Ücretsiz ve açık kaynak (MIT).','Öğrenciler, mezunlar ve üniversite yönetimi için bir topluluk platformu: etkinlikler, kariyer tavsiyeleri ve not paylaşımı. Bir Ar-Ge kampında geliştirdim.','Hafif roman okuma uygulaması LNReader için Türkçe kaynaklar.','Web romanlarının bölümlerini toplayıp çevrimdışı okumak için EPUB’a çeviriyor.'],
+tl:['Mobil','Web','Diğer'],lg:[['Türkçe','Ana dil'],['Almanca','A2+'],['İngilizce','A2']]},
+en:{role:'Management Information Systems student',loc:'Kocaeli, Türkiye',
+s:['About','Education','Projects','Tools','Languages'],
+about:'I study Management Information Systems at Bursa Uludağ University. I’m most interested in AI, especially tools that save people time, and I like learning by building things. I’m looking for an internship where I can learn and improve, in my final year or earlier.',
+edu:['Management Information Systems','Bursa Uludağ University','2nd year, expected graduation 2029'],
+pr:['A habit tracker for Android that I design and code on my own, with home-screen widgets, a Wear OS app and 10 languages. Free and open source (MIT).','A community platform for students, alumni and university staff: events, career advice and shared notes. Built at an R&D camp.','Turkish sources for LNReader, an open-source app for reading light novels.','Gathers web novel chapters into an EPUB so you can read them offline.'],
+tl:['Mobile','Web','Other'],lg:[['Turkish','Native'],['German','A2+'],['English','A2']]}};
+const l=location.search==='?tr'?'tr':'en',t=T[l],G='https://github.com/sametackgz41';document.documentElement.lang=l;document.title='Abdulsamet Açıkgöz – CV';
+const P=[['Kinmichi','Kotlin, Jetpack Compose, Firebase',G+'/kinmichi'],['KampüsAğ','React, Vite','https://kampusag.abdulsametacikgoz.com'],['lnreader-plugins-tr','JavaScript',G+'/lnreader-plugins-tr'],['novel-compiler','Node.js, Express',G+'/novel-compiler']];
+const a=(u,x)=>`<a href="${u}">${x}</a>`,sec=(i,h)=>`<section><h2>${t.s[i]}</h2><div>${h}</div></section>`;
+document.body.innerHTML=`<header><h1>Abdulsamet Açıkgöz</h1><p class="role">${t.role}</p><div class="links"><span>${t.loc}</span>${a('mailto:contact@abdulsametacikgoz.com','contact@abdulsametacikgoz.com')}${a('https://abdulsametacikgoz.com','abdulsametacikgoz.com')}${a('https://www.linkedin.com/in/abdulsametacikgoz/','linkedin.com/in/abdulsametacikgoz')}${a(G,'github.com/sametackgz41')}</div></header>`
++sec(0,`<p>${t.about}</p>`)+sec(1,`<h3>${t.edu[0]}</h3><p>${t.edu[1]}</p><p class="m">${t.edu[2]}</p>`)
++sec(2,P.map((p,i)=>`<div class="p"><div class="row"><h3>${p[0]}</h3><span class="t">${p[1]}</span></div><p>${t.pr[i]}</p><p class="t">${a(p[2],p[2].replace('https://',''))}</p></div>`).join(''))
++sec(3,`<dl>${['Kotlin, Jetpack Compose, Wear OS, Firebase','JavaScript, React, Vite, Node.js, Express, HTML & CSS','C#, Git & GitHub, GitHub Actions'].map((x,i)=>`<dt>${t.tl[i]}</dt><dd>${x}</dd>`).join('')}</dl>`)
++sec(4,`<dl>${t.lg.map(x=>`<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join('')}</dl>`);
+</script></body></html>
