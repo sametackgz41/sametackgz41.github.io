@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Huda koleksiyonu</title>
+<meta property="og:title" content="Huda koleksiyonu">
+<meta property="og:description" content="Huda'da açmak için dokun.">
+<style>@font-face{font-family:PJ;src:url(a/PlusJakartaSans-Regular.ttf) format("truetype");font-weight:400;font-display:swap}@font-face{font-family:PJ;src:url(a/PlusJakartaSans-SemiBold.ttf) format("truetype");font-weight:600 700;font-display:swap}
+  body { font-family: PJ, system-ui, -apple-system, "Segoe UI", sans-serif; max-width: 460px; margin: 0 auto; padding: 72px 24px; line-height: 1.55; color: #101F2F; background: #F0F4F4; text-align: center; }
+  h1 { font-size: 1.6rem; margin: 0 0 .5rem; }
+  a.open { display: block; margin: 32px 0 20px; padding: 15px; border-radius: 26px; background: #0C2138; color: #fff; text-decoration: none; font-weight: 600; }
+  a.open:focus-visible { outline: 3px solid #A83E2B; outline-offset: 3px; }
+  p { margin: 0 0 1rem; } .meta { color: #4b5563; font-size: .95rem; }
+@media (max-width: 600px) { table { display: block; overflow-x: auto; } th, td { min-width: 150px; } }.ev{display:inline-block;margin:0 0 28px;color:#101F2F;font-weight:600;font-size:1.3rem;text-decoration:none}</style>
+<link rel="icon" href="a/simge.png">
+</head>
+<body>
+<a class="ev" href="./">Huda</a>
+<h1>Sana bir Huda koleksiyonu gönderildi</h1>
+<p id="msg">Huda telefonunda kuruluysa aşağıdaki düğmeyle aç.</p>
+<a class="open" id="open" href="huda://k">Huda'da aç</a>
+<p class="meta">Düğme çalışmıyorsa Huda kurulu değildir ya da eski sürümdür. İçindekileri sana gelen mesajda okuyabilirsin.</p>
+<script>
+  // Koleksiyon adresin # işaretinden sonrasındadır; sunucuya gönderilmez, yalnız uygulamaya iletilir.
+  var c = location.hash.slice(1);
+  var a = document.getElementById('open');
+  if (/^1[A-Za-z0-9_-]+z$/.test(c)) {
+    a.href = 'huda://k?c=' + c;
+  } else {
+    a.style.display = 'none';
+    document.getElementById('msg').textContent = 'Bu bağlantı eksik görünüyor. Gönderenden mesajı yeniden iletmesini iste.';
+  }
+</script>
+</body>
+</html>
