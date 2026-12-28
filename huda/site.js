@@ -12,3 +12,7 @@ const ws=$$('.ar button'),mw=$('.w b');let wi=5,tmr;function word(n){wi=n;on(ws,
 ws.forEach((b,n)=>b.onclick=()=>{clearInterval(tmr);word(n)});
 if(!still)new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();word(0);tmr=setInterval(()=>word((wi+1)%ws.length),1500)}},{threshold:.6}).observe($('.ar'));
 const ib=$$('.ic button'),ts=$$('.main .sh');ib.forEach((b,n)=>b.onclick=()=>{on(ib,n);on(ts,n);ib.forEach((x,m)=>x.setAttribute('aria-pressed',m===n));$('.th').style.setProperty('--tb',b.dataset.b)});
+
+const zk=$('.zk'),zt=$('text',zk),za=$('path',zk),zc=$$('circle',zk).slice(1);let zn=13;
+zk.onclick=()=>{zn=zn%33+1;const a=zn/33*2*Math.PI-Math.PI/2,x=(78+58*Math.cos(a)).toFixed(2),y=(78+58*Math.sin(a)).toFixed(2);zt.textContent=zn;za.setAttribute('d',zn===33?'M78 20A58 58 0 1 1 77.9 20':`M78 20A58 58 0 ${zn>16?1:0} 1 ${x} ${y}`);zc.forEach(c=>{c.setAttribute('cx',x);c.setAttribute('cy',y)})};
+$$('.pr').forEach(g=>{const f=()=>g.setAttribute('aria-pressed',g.getAttribute('aria-pressed')!=='true');g.onclick=f;g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}}});
