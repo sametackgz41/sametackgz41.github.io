@@ -81,104 +81,30 @@
       "tr": "Konum"
     }
   },
-  "kinmichi": {
-    "k_kanji": {
-      "en": "金道 · the golden path",
-      "tr": "金道 · altın yol"
+  "apps": {
+    "apps_title": {
+      "en": "My apps",
+      "tr": "Uygulamalarım"
     },
-    "k_desc": {
-      "en": "A habit tracker that doesn't punish you for missing a day. Every habit has an easier \"bad day\" version, and if you skip one, the app reminds you not to skip twice. When you get back on track, the comeback shows up in gold.",
-      "tr": "Bir günü kaçırdın diye seni cezalandırmayan bir alışkanlık uygulaması. Her alışkanlığın daha kolay bir \"kötü gün\" versiyonu var; bir gün kaçırırsan uygulama ikincisini kaçırmaman için hatırlatıyor. Yeniden başladığında da bu dönüş altın renkle görünüyor."
+    "st_live": {
+      "en": "Available",
+      "tr": "Yayında"
     },
-    "k_h1": {
-      "en": "Material You design with seven palettes, light and dark",
-      "tr": "Yedi renk paleti, açık ve koyu temayla Material You tasarımı"
-    },
-    "k_h2": {
-      "en": "Home-screen widgets and a Wear OS tile and watch app",
-      "tr": "Ana ekran widget'ları, Wear OS kutucuğu ve saat uygulaması"
-    },
-    "k_h3": {
-      "en": "10 languages; sign in with Google, GitHub or as a guest",
-      "tr": "10 dil; Google, GitHub ya da misafir olarak giriş"
-    },
-    "k_h4": {
-      "en": "Free, open source (MIT) and ad-free",
-      "tr": "Ücretsiz, açık kaynak (MIT) ve reklamsız"
-    },
-    "tag_os": {
-      "en": "Open source",
-      "tr": "Açık kaynak"
-    },
-    "btn_site": {
-      "en": "Website",
-      "tr": "Web sitesi"
+    "st_soon": {
+      "en": "Coming soon",
+      "tr": "Yakında"
     },
     "btn_download": {
       "en": "Download",
       "tr": "İndir"
     },
+    "btn_site": {
+      "en": "Visit site",
+      "tr": "Siteye git"
+    },
     "btn_source": {
       "en": "Source",
       "tr": "Kaynak kod"
-    },
-    "more_k": {
-      "en": "More on Kinmichi's own site",
-      "tr": "Kinmichi'nin kendi sitesinde daha fazlası"
-    }
-  },
-  "gallery": {
-    "gal_title": {
-      "en": "Screenshots",
-      "tr": "Ekran görüntüleri"
-    },
-    "g1_t": {
-      "en": "Today",
-      "tr": "Bugün"
-    },
-    "g1_d": {
-      "en": "Daily progress, streaks and one-tap check-ins",
-      "tr": "Günlük ilerleme, seriler ve tek dokunuşla işaretleme"
-    },
-    "g2_t": {
-      "en": "Progress",
-      "tr": "İlerleme"
-    },
-    "g2_d": {
-      "en": "Weekly score, completion rate and trends",
-      "tr": "Haftalık skor, tamamlama oranı ve eğilimler"
-    },
-    "g3_t": {
-      "en": "Habit detail",
-      "tr": "Alışkanlık detayı"
-    },
-    "g3_d": {
-      "en": "A full year of a habit at a glance",
-      "tr": "Bir alışkanlığın bütün yılı tek bakışta"
-    },
-    "g4_t": {
-      "en": "Habit editor",
-      "tr": "Alışkanlık ekleme"
-    },
-    "g4_d": {
-      "en": "Adding a habit step by step, with a bad-day version",
-      "tr": "Kötü gün versiyonuyla adım adım alışkanlık ekleme"
-    },
-    "g5_t": {
-      "en": "Widgets",
-      "tr": "Widget'lar"
-    },
-    "g5_d": {
-      "en": "Eight home-screen widgets, from Today to a mini heatmap",
-      "tr": "Bugün'den mini ısı haritasına sekiz ana ekran widget'ı"
-    },
-    "g6_t": {
-      "en": "Wake-up alarm",
-      "tr": "Uyandıran alarm"
-    },
-    "g6_d": {
-      "en": "A real alarm you turn off by solving small tasks",
-      "tr": "Küçük görevleri çözerek kapattığın gerçek bir alarm"
     }
   },
   "sections": {

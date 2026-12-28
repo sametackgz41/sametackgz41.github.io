@@ -1,0 +1,32 @@
+{
+  "apps": [
+    {
+      "name": "Kinmichi",
+      "status": "live",
+      "description": {
+        "en": "A habit tracker that doesn't punish you for missing a day. Every habit has an easier \"bad day\" version, and when you get back on track, the comeback shows up in gold.",
+        "tr": "Bir günü kaçırdın diye seni cezalandırmayan bir alışkanlık uygulaması. Her alışkanlığın daha kolay bir \"kötü gün\" versiyonu var; yeniden başladığında bu dönüş altın renkle görünüyor."
+      },
+      "tech": "Kotlin · Jetpack Compose · Wear OS",
+      "image": "/kinmichi/img/{lang}/hero_light.webp",
+      "image2": "/kinmichi/img/{lang}/hero_dark.webp",
+      "site_url": "/kinmichi/",
+      "download_url": "https://github.com/sametackgz41/kinmichi/releases/latest",
+      "source_url": "https://github.com/sametackgz41/kinmichi"
+    },
+    {
+      "name": "Huda",
+      "status": "soon",
+      "description": {
+        "en": "Brings the Quran, prayer times, hadith and daily prayers together in one app, in Turkish. No ads, no account needed.",
+        "tr": "Kur'an, namaz vakitleri, hadis ve duaları bir araya getiren bir uygulama. Reklam yok, hesap açman gerekmiyor."
+      },
+      "tech": "Flutter",
+      "image": "/huda/a/t_cini.webp",
+      "image2": "/huda/a/reader.webp",
+      "site_url": "/huda/",
+      "download_url": "",
+      "source_url": ""
+    }
+  ]
+}

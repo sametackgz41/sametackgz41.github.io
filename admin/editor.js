@@ -6,7 +6,7 @@
   'use strict';
   var REPO = 'sametackgz41/sametackgz41.github.io', BRANCH = 'main';
   var API = 'https://api.github.com/repos/' + REPO;
-  var FILES = ['texts', 'projects', 'toolkit', 'contact', 'settings'];
+  var FILES = ['texts', 'apps', 'projects', 'toolkit', 'contact', 'settings'];
   var KEY_STORE = 'site-editor-session', AUTH_ORIGIN = 'https://auth.abdulsametacikgoz.com';
   var SITE = window.SITE, root = document.documentElement;
   var shas = {}, dirty = {}, uploads = {}, token = '', canSave = false, rev = 0, busy = false;
@@ -62,7 +62,7 @@
   document.head.appendChild(h('style', { text: [
     '.ed-on{outline:1px dashed color-mix(in srgb,currentColor 60%,transparent);outline-offset:3px;border-radius:4px;cursor:text}',
     '.ed-on:hover{outline-style:solid}.ed-on:focus{outline:2px solid currentColor;background:var(--accent-soft)}',
-    '.side .go::after{display:none}',   // cards are one big link; while editing, their texts must be clickable
+    '.side .go::after,.app .go::after{display:none}',   // cards are one big link; while editing, their texts must be clickable
     '.ed-bar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:100;width:max-content;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;',
     'max-width:calc(100% - 32px);padding:8px 8px 8px 16px;border-radius:999px;background:var(--text);color:var(--bg);box-shadow:0 12px 40px -8px rgba(0,0,0,.5);font:500 .88rem Onest,system-ui,sans-serif}',
     '.ed-bar b{font-weight:600}.ed-bar .ed-hint{opacity:.75}',
@@ -83,7 +83,7 @@
     '.ed-mini:hover{border-color:var(--accent)}',
     '.ed-panel .ed-note{color:var(--muted);font-size:.82rem;margin:0 0 12px}.ed-panel a{color:var(--accent);font-weight:500}.ed-panel .ed-wide{padding:0 12px}.ed-item .ed-note:last-child{margin:0}.ed-item .ed-wide{margin-top:8px}.ed-item-head .ed-wide{margin-top:0}',
     '.ed-panel label{display:block;font-size:.78rem;color:var(--muted);margin:8px 0 3px}',
-    '.ed-panel input,.ed-panel textarea,.ed-modal input{width:100%;box-sizing:border-box;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit}',
+    '.ed-panel input,.ed-panel textarea,.ed-panel select,.ed-modal input{width:100%;box-sizing:border-box;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit}',
     '.ed-panel .ed-check{display:flex;align-items:center;gap:12px;min-height:48px;margin:0;border-bottom:1px solid var(--line);font-size:.95rem;color:var(--text);cursor:pointer}.ed-panel .ed-check input{width:20px;height:20px;accent-color:var(--accent)}',
     '.ed-panel textarea{min-height:70px;resize:vertical}.ed-add{width:100%;padding:10px;border-radius:12px;border:1px dashed var(--accent);background:none;color:var(--accent);font:600 .9rem Onest,sans-serif;cursor:pointer}',
     '.ed-modal{position:fixed;inset:0;z-index:102;display:grid;place-items:center;padding:16px;background:rgba(0,0,0,.55)}',
@@ -104,7 +104,7 @@
   }
 
   // ---------- inline text editing ----------
-  function fileOfKey(key) { return /^side_\d+_d$/.test(key) ? 'projects' : /^tool_\d+$/.test(key) ? 'toolkit' : 'texts'; }
+  function fileOfKey(key) { return /^app_\d+_d$/.test(key) ? 'apps' : /^side_\d+_d$/.test(key) ? 'projects' : /^tool_\d+$/.test(key) ? 'toolkit' : 'texts'; }
   function fromHtml(html) {
     var tmp = document.createElement('div');
     tmp.innerHTML = html.replace(/<\/?(strong|b)\b[^>]*>/gi, '**').replace(/<br\s*\/?>/gi, ' ');
@@ -136,19 +136,19 @@
         markDirty(fileOfKey(key));
       });
     });
-    document.querySelectorAll('article.side[data-index] [data-edit]').forEach(function (el) {
+    document.querySelectorAll('article[data-index] [data-edit]').forEach(function (el) {
       if (el.dataset.edBound) return;
       el.dataset.edBound = '1'; el.contentEditable = 'true'; el.classList.add('ed-on'); el.title = 'Tıklayıp düzenle';
       el.addEventListener('input', function () {
-        var i = +el.closest('article').dataset.index;
-        SITE.data.projects.projects[i][el.dataset.edit] = el.textContent.replace(/\s*\n\s*/g, ' ');
-        markDirty('projects');
-        if (panelTab === 'projects' && !panel.hidden) drawPanel();
+        var card = el.closest('article'), file = card.classList.contains('app') ? 'apps' : 'projects';
+        SITE.data[file][file][+card.dataset.index][el.dataset.edit] = el.textContent.replace(/\s*\n\s*/g, ' ');
+        markDirty(file);
+        if (panelTab === file && !panel.hidden) drawPanel();
       });
     });
     // Show images that are waiting to be uploaded on save.
     document.querySelectorAll('img').forEach(function (img) {
-      var src = img.getAttribute('src'); if (uploads[src]) img.src = uploads[src].preview;
+      var src = img.dataset.src || img.getAttribute('src'); if (uploads[src]) img.src = uploads[src].preview;
     });
   }
 
@@ -172,6 +172,14 @@
 
   // ---------- side panel for lists ----------
   var LISTS = {
+    apps: { label: 'Uygulamalar', file: 'apps', path: 'apps', title: 'name', add: 'Uygulama ekle',
+      blank: { name: 'Yeni uygulama', status: 'soon', description: { en: '', tr: '' }, tech: '', image: '', image2: '', site_url: '', download_url: '', source_url: '' },
+      fields: [
+        ['name', 'Uygulama adı'], ['status', 'Durum', 'select', [['soon', 'Yakında'], ['live', 'Yayında']]],
+        ['description.tr', 'Tanıtım (Türkçe)', 'area'], ['description.en', 'Tanıtım (English)', 'area'], ['tech', 'Teknolojiler, ör. Kotlin · Firebase'],
+        ['image', '1. ekran görüntüsü', 'image'], ['image2', '2. ekran görüntüsü', 'image'],
+        ['site_url', 'Uygulamanın sitesi, ör. /huda/'], ['download_url', 'İndirme bağlantısı (boşsa düğme görünmez)'], ['source_url', 'GitHub bağlantısı (boşsa düğme görünmez)']
+      ] },
     projects: { label: 'Projeler', file: 'projects', path: 'projects', title: 'title', add: 'Proje ekle',
       blank: { title: 'Yeni proje', description: { en: '', tr: '' }, image: '', image_alt: '', icon: 'fa-solid fa-cube', tech: '', tech_icon: '', live_url: '', source_url: '' },
       fields: [
@@ -196,13 +204,13 @@
     { path: '/assets/Abdulsamet-Acikgoz-CV-TR.pdf', label: 'CV (Türkçe)', name: 'cv-tr', kind: 'pdf' },
     { path: '/assets/Abdulsamet-Acikgoz-CV-EN.pdf', label: 'CV (English)', name: 'cv-en', kind: 'pdf' }
   ];
-  var PARTS = [['cv', 'CV indir butonu'], ['gallery', 'Kinmichi ekran görüntüleri'], ['side', 'Küçük projeler'], ['education', 'Eğitim'],
+  var PARTS = [['cv', 'CV indir butonu'], ['apps', 'Uygulamalarım'], ['side', 'Küçük projeler'], ['education', 'Eğitim'],
     ['tools', 'Kullandığım araçlar'], ['languages', 'Diller'], ['interests', 'İlgi alanları'], ['location', 'Konum']];
   var EXTRA = { files: ['Dosyalar', drawFiles], parts: ['Bölümler', drawParts], history: ['Geçmiş', drawHistory] };
-  var NAMES = { texts: 'yazılar', projects: 'projeler', toolkit: 'araçlar', contact: 'iletişim', settings: 'bölümler', photo: 'fotoğraf', 'cv-tr': 'Türkçe CV', 'cv-en': 'İngilizce CV' };
+  var NAMES = { texts: 'yazılar', apps: 'uygulamalar', projects: 'projeler', toolkit: 'araçlar', contact: 'iletişim', settings: 'bölümler', photo: 'fotoğraf', 'cv-tr': 'Türkçe CV', 'cv-en': 'İngilizce CV' };
   var MARK = ' from the live editor';   // ends the commit messages this editor writes
 
-  var panelTab = 'projects', renderTimer;
+  var panelTab = 'apps', renderTimer;
   var panel = h('aside', { class: 'ed-panel', hidden: '', 'aria-label': 'Liste düzenleyici' });
   document.body.appendChild(panel);
 
@@ -233,7 +241,7 @@
         } })])]);
       cfg.fields.forEach(function (f) {
         var path = f[0], type = f[2], val = getIn(item, path);
-        var input = type === 'area' ? h('textarea') : h('input', { type: 'text' });
+        var input = type === 'area' ? h('textarea') : type === 'select' ? h('select', {}, f[3].map(function (o) { return h('option', { value: o[0], text: o[1] }); })) : h('input', { type: 'text' });
         input.value = type === 'csv' ? (val || []).join(', ') : (val || '');
         input.addEventListener('input', function () {
           setIn(item, path, type === 'csv' ? input.value.split(',').map(function (s) { return s.trim(); }).filter(Boolean) : input.value);

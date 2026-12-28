@@ -117,32 +117,22 @@
   .lead strong { color: var(--text); font-weight: 600; }
   .hero img { width: 300px; height: 340px; object-fit: cover; object-position: 52% 30%; border-radius: 14px; }
 
-  /* Kinmichi */
-  .kin { display: grid; grid-template-columns: 1fr 1.05fr; gap: 56px; align-items: center; }
-  .kin .kanji { color: var(--muted); font-weight: 500; }
-  .kin .desc { color: var(--muted); margin: 12px 0 18px; }
-  .highlights { border-top: 1px solid var(--line); }
-  .highlights li { padding: 10px 0; border-bottom: 1px solid var(--line); font-size: .98rem; }
-  .stack { margin: 14px 0 20px; font-size: .92rem; font-weight: 500; }
-  .stack span:not(:last-child)::after { content: ", "; }
-  .phones { background: var(--bg-2); border-radius: 18px; height: 350px; overflow: hidden; display: flex; justify-content: center; gap: 22px; padding: 48px 28px 0; }
-  .phones img { width: 44%; height: max-content; border-radius: 18px; border: 1px solid var(--line); }
-  .phones img:last-child { margin-top: 52px; }
-
-  .gallery-head { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding-top: 56px; }
-  .gallery-nav { display: flex; gap: 8px; }
-  .gallery-nav button { width: 48px; height: 48px; border: 1px solid var(--line); border-radius: 10px; background: none; transition: border-color .15s; }
-  .gallery-nav button:hover:not(:disabled) { border-color: var(--text); }
-  .gallery-nav button:disabled { opacity: .35; cursor: default; }
-  .gallery { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x proximity; margin: 18px 0 14px; scrollbar-width: none; }
-  .gallery::-webkit-scrollbar { display: none; }
-  .shot { flex: 0 0 min(259px, 70vw); margin: 0; scroll-snap-align: start; }
-  .shot .frame { background: var(--bg-2); border: 1px solid var(--line); border-radius: 14px; aspect-ratio: 1 / 1; overflow: hidden; }
-  .shot .frame img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
-  .shot figcaption { padding-top: 12px; color: var(--muted); font-size: .96rem; line-height: 1.5; }
-  .shot b { display: block; color: var(--text); font-weight: 600; font-size: 1.04rem; }
-  .more-link { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; color: var(--accent); font-weight: 600; }
-  .more-link:hover span { text-decoration: underline; text-underline-offset: 4px; }
+  /* My apps: a card opens the app's own site */
+  #appGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(440px, 100%), 1fr)); gap: 48px 32px; margin-top: 26px; }
+  .app { position: relative; display: flex; flex-direction: column; }
+  .app .phones { height: 380px; margin-bottom: 22px; border: 1px solid var(--line); border-radius: 18px; background: var(--bg-2); overflow: hidden; display: flex; justify-content: center; gap: 20px; padding: 40px 28px 0; transition: border-color .15s; }
+  .app .phones img { width: 44%; max-width: 230px; height: max-content; border-radius: 16px; border: 1px solid var(--line); }
+  .app .phones img + img { margin-top: 44px; }
+  .app .top { display: flex; align-items: center; gap: 12px; }
+  .app h3 { font-size: 1.5rem; }
+  .app .status { padding: 2px 10px; border: 1px solid var(--line); border-radius: 99px; color: var(--muted); font-size: .85rem; font-weight: 500; }
+  .app .status.live { border-color: transparent; background: var(--accent-soft); color: var(--accent); }
+  .app .go::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: 18px; }
+  .app p { color: var(--muted); margin: 8px 0; }
+  .app .tech { font-size: .92rem; font-weight: 500; margin-bottom: 18px; }
+  .app .btns { position: relative; z-index: 2; margin-top: auto; align-self: flex-start; }
+  .app:hover .phones { border-color: var(--accent); }
+  .app:hover h3 { color: var(--accent); }
 
   /* Smaller projects: the whole card is the link */
   #sideGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(290px, 100%), 1fr)); gap: 36px 28px; margin-top: 26px; }
@@ -204,15 +194,15 @@
     .hero { grid-template-columns: 1fr; gap: 28px; padding-top: 20px; padding-bottom: 56px; }
     .hero img { order: -1; width: 150px; height: 176px; }
     .lead { font-size: 1.12rem; }
-    .kin, .cv, .contact { grid-template-columns: 1fr; gap: 32px; }
+    .cv, .contact { grid-template-columns: 1fr; gap: 32px; }
     .cv::before, .contact::before { margin-bottom: 8px; }
-    .phones { order: -1; height: 56vw; padding: 28px 18px 0; gap: 14px; }
+    .app .phones { height: min(380px, 78vw); padding: 28px 18px 0; gap: 14px; }
   }
-  @media (max-width: 640px) { .nav-links a { display: none; } .phones img { border-radius: 12px; } .phones img:last-child { margin-top: 30px; } }
+  @media (max-width: 640px) { .nav-links a { display: none; } .app .phones img { border-radius: 12px; } .app .phones img + img { margin-top: 30px; } }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
   @media print {
     :root, :root[data-theme="dark"] { --bg: #fff; --bg-2: #f3f5f7; --text: #111; --muted: #444; --line: #ccc; --accent: #1d4f91; }
-    nav, .gallery-head, .gallery, .more-link, footer, .mail-menu { display: none !important; }
+    nav, .app .phones, .app .btns, footer, .mail-menu { display: none !important; }
     body { font-size: 10.5pt; } section { padding-bottom: 28px; break-inside: avoid; } .hero { padding: 0 0 28px; }
   }
 </style>
@@ -226,7 +216,7 @@
     <span>Abdulsamet</span>
   </a>
   <div class="nav-links">
-    <a href="#kinmichi" data-i18n="nav_side">Projects</a>
+    <a href="#apps" data-i18n="nav_side">Projects</a>
     <a href="#about" data-i18n="nav_about">About</a>
     <a href="#contact" data-i18n="nav_contact">Contact</a>
     <button class="icon-btn" id="langBtn" type="button" aria-label="Türkçe'ye geç">TR</button>
@@ -242,7 +232,7 @@
     <h1>Abdulsamet Açıkgöz</h1>
     <p class="lead" data-i18n-html="hero_lead">I study Management Information Systems at <strong>Bursa Uludağ University</strong>. I'm into AI, and in my free time I build apps I actually want to use myself.</p>
     <div class="btns">
-      <a class="btn main" href="#kinmichi"><span data-i18n="hero_cta_work">My projects</span></a>
+      <a class="btn main" href="#apps"><span data-i18n="hero_cta_work">My projects</span></a>
       <a class="btn" id="cvBtn" data-part="cv" href="/assets/Abdulsamet-Acikgoz-CV-EN.pdf" download><i class="fa-solid fa-download"></i><span data-i18n="hero_cta_cv">Download CV</span></a>
       <span class="contact-btns"><a class="btn" href="https://www.linkedin.com/in/abdulsametacikgoz/"><i class="fa-brands fa-linkedin-in"></i>LinkedIn</a><a class="btn" href="https://github.com/sametackgz41"><i class="fa-brands fa-github"></i>GitHub</a></span>
     </div>
@@ -250,53 +240,19 @@
   <img id="avatar" src="/assets/avatar.jpg" alt="Abdulsamet Açıkgöz" width="460" height="460" fetchpriority="high">
 </header>
 
-<section id="kinmichi">
+<section id="apps" data-part="apps">
   <div class="wrap">
-    <div class="kin">
-      <div>
-        <h2>Kinmichi</h2>
-        <p class="kanji" data-i18n="k_kanji">金道 · the golden path</p>
-        <p class="desc" data-i18n="k_desc">A habit tracker that doesn't punish you for missing a day. Every habit has an easier "bad day" version, and if you skip one, the app reminds you not to skip twice. When you get back on track, the comeback shows up in gold.</p>
-        <ul class="highlights">
-          <li data-i18n="k_h1">Material You design with seven palettes, light and dark</li>
-          <li data-i18n="k_h2">Home-screen widgets and a Wear OS tile and watch app</li>
-          <li data-i18n="k_h3">10 languages; sign in with Google, GitHub or as a guest</li>
-          <li data-i18n="k_h4">Free, open source (MIT) and ad-free</li>
-        </ul>
-        <p class="stack"><span>Kotlin</span><span>Jetpack Compose</span><span>Wear OS</span><span>Firebase</span><span data-i18n="tag_os">Open source</span></p>
-        <div class="btns">
-          <a class="btn main" id="apkBtn" href="https://github.com/sametackgz41/kinmichi/releases/latest"><i class="fa-solid fa-download"></i><span data-i18n="btn_download">Download</span></a>
-          <a class="btn" href="/kinmichi/"><span data-i18n="btn_site">Website</span></a>
-          <a class="btn" href="https://github.com/sametackgz41/kinmichi"><i class="fa-brands fa-github"></i><span data-i18n="btn_source">Source</span></a>
-        </div>
-      </div>
-      <div class="phones">
-        <img class="k-img" data-light="hero_light" data-dark="hero_light" alt="Kinmichi Today screen, light theme" width="900" height="1336">
-        <img class="k-img" data-light="hero_dark" data-dark="hero_dark" alt="Kinmichi Today screen, dark theme" width="900" height="1336">
-      </div>
+    <h2 data-i18n="apps_title">My apps</h2>
+    <div id="appGrid">
+      <article class="app" data-index="0"><div class="phones"><img data-src="/kinmichi/img/{lang}/hero_light.webp" alt="" loading="lazy"><img data-src="/kinmichi/img/{lang}/hero_dark.webp" alt="" loading="lazy"></div>
+        <div class="top"><h3><a class="go" href="/kinmichi/"><span data-edit="name">Kinmichi</span></a></h3><span class="status live" data-i18n="st_live">Available</span></div>
+        <p data-i18n="app_0_d">A habit tracker that doesn't punish you for missing a day. Every habit has an easier &quot;bad day&quot; version, and when you get back on track, the comeback shows up in gold.</p><p class="tech"><span data-edit="tech">Kotlin · Jetpack Compose · Wear OS</span></p>
+        <div class="btns"><a class="btn main" href="https://github.com/sametackgz41/kinmichi/releases/latest"><i class="fa-solid fa-download"></i><span data-i18n="btn_download">Download</span></a><a class="btn" href="/kinmichi/"><span data-i18n="btn_site">Visit site</span></a><a class="btn" href="https://github.com/sametackgz41/kinmichi"><i class="fa-brands fa-github"></i><span data-i18n="btn_source">Source</span></a></div></article>
+      <article class="app" data-index="1"><div class="phones"><img data-src="/huda/a/t_cini.webp" alt="" loading="lazy"><img data-src="/huda/a/reader.webp" alt="" loading="lazy"></div>
+        <div class="top"><h3><a class="go" href="/huda/"><span data-edit="name">Huda</span></a></h3><span class="status soon" data-i18n="st_soon">Coming soon</span></div>
+        <p data-i18n="app_1_d">Brings the Quran, prayer times, hadith and daily prayers together in one app, in Turkish. No ads, no account needed.</p><p class="tech"><span data-edit="tech">Flutter</span></p>
+        <div class="btns"><a class="btn" href="/huda/"><span data-i18n="btn_site">Visit site</span></a></div></article>
     </div>
-    <div class="gallery-head" data-part="gallery">
-      <h3 data-i18n="gal_title">Screenshots</h3>
-      <div class="gallery-nav">
-        <button type="button" id="galPrev" aria-label="Previous screenshots"><i class="fa-solid fa-arrow-left"></i></button>
-        <button type="button" id="galNext" aria-label="Next screenshots"><i class="fa-solid fa-arrow-right"></i></button>
-      </div>
-    </div>
-    <div class="gallery" id="gallery" data-part="gallery" tabindex="0" role="group" aria-label="Kinmichi screenshots">
-      <figure class="shot"><div class="frame"><img class="k-img" data-light="gal_today_light" data-dark="gal_today_dark" alt="" width="620" height="543" loading="lazy"></div>
-        <figcaption><b data-i18n="g1_t">Today</b><span data-i18n="g1_d">Daily progress, streaks and one-tap check-ins</span></figcaption></figure>
-      <figure class="shot"><div class="frame"><img class="k-img" data-light="gal_progress_light" data-dark="gal_progress_dark" alt="" width="620" height="543" loading="lazy"></div>
-        <figcaption><b data-i18n="g2_t">Progress</b><span data-i18n="g2_d">Weekly score, completion rate and trends</span></figcaption></figure>
-      <figure class="shot"><div class="frame"><img class="k-img" data-light="gal_detail_light" data-dark="gal_detail_dark" alt="" width="620" height="543" loading="lazy"></div>
-        <figcaption><b data-i18n="g3_t">Habit detail</b><span data-i18n="g3_d">A full year of a habit at a glance</span></figcaption></figure>
-      <figure class="shot"><div class="frame"><img class="k-img" data-light="gal_editor_light" data-dark="gal_editor_dark" alt="" width="620" height="543" loading="lazy"></div>
-        <figcaption><b data-i18n="g4_t">Habit editor</b><span data-i18n="g4_d">Adding a habit step by step, with a bad-day version</span></figcaption></figure>
-      <figure class="shot"><div class="frame"><img class="k-img" data-light="widgets" data-dark="widgets_dark" alt="" width="760" height="942" loading="lazy"></div>
-        <figcaption><b data-i18n="g5_t">Widgets</b><span data-i18n="g5_d">Eight home-screen widgets, from Today to a mini heatmap</span></figcaption></figure>
-      <figure class="shot"><div class="frame"><img class="k-img" data-light="feat_alarm" data-dark="feat_alarm_dark" alt="" width="720" height="871" loading="lazy"></div>
-        <figcaption><b data-i18n="g6_t">Wake-up alarm</b><span data-i18n="g6_d">A real alarm you turn off by solving small tasks</span></figcaption></figure>
-    </div>
-    <a class="more-link" data-part="gallery" href="/kinmichi/"><span data-i18n="more_k">More on Kinmichi's own site</span> <i class="fa-solid fa-arrow-right"></i></a>
   </div>
 </section>
 
@@ -400,22 +356,10 @@
     lang_title: 'Diller', fact_langs: 'Türkçe (ana dil) · Almanca (A2+) · İngilizce (A2)',
     fact_int_l: 'İlgi alanları', fact_int: 'Yapay zeka · Veri · Bilgi sistemleri',
     fact_loc_l: 'Konum',
-    k_kanji: '金道 · altın yol',
-    k_desc: 'Bir günü kaçırdın diye seni cezalandırmayan bir alışkanlık uygulaması. Her alışkanlığın daha kolay bir "kötü gün" versiyonu var; bir gün kaçırırsan uygulama ikincisini kaçırmaman için hatırlatıyor. Yeniden başladığında da bu dönüş altın renkle görünüyor.',
-    k_h1: 'Yedi renk paleti, açık ve koyu temayla Material You tasarımı',
-    k_h2: 'Ana ekran widget\'ları, Wear OS kutucuğu ve saat uygulaması',
-    k_h3: '10 dil; Google, GitHub ya da misafir olarak giriş',
-    k_h4: 'Ücretsiz, açık kaynak (MIT) ve reklamsız',
-    tag_os: 'Açık kaynak',
-    btn_site: 'Web sitesi', btn_download: 'İndir', btn_source: 'Kaynak kod',
-    gal_title: 'Ekran görüntüleri',
-    g1_t: 'Bugün', g1_d: 'Günlük ilerleme, seriler ve tek dokunuşla işaretleme',
-    g2_t: 'İlerleme', g2_d: 'Haftalık skor, tamamlama oranı ve eğilimler',
-    g3_t: 'Alışkanlık detayı', g3_d: 'Bir alışkanlığın bütün yılı tek bakışta',
-    g4_t: 'Alışkanlık ekleme', g4_d: 'Kötü gün versiyonuyla adım adım alışkanlık ekleme',
-    g5_t: 'Widget\'lar', g5_d: 'Bugün\'den mini ısı haritasına sekiz ana ekran widget\'ı',
-    g6_t: 'Uyandıran alarm', g6_d: 'Küçük görevleri çözerek kapattığın gerçek bir alarm',
-    more_k: 'Kinmichi\'nin kendi sitesinde daha fazlası',
+    apps_title: 'Uygulamalarım', st_live: 'Yayında', st_soon: 'Yakında',
+    btn_site: 'Siteye git', btn_download: 'İndir', btn_source: 'Kaynak kod',
+    app_0_d: 'Bir günü kaçırdın diye seni cezalandırmayan bir alışkanlık uygulaması. Her alışkanlığın daha kolay bir "kötü gün" versiyonu var; yeniden başladığında bu dönüş altın renkle görünüyor.',
+    app_1_d: 'Kur\'an, namaz vakitleri, hadis ve duaları bir araya getiren bir uygulama. Reklam yok, hesap açman gerekmiyor.',
     side_title: 'Küçük projeler',
     s1_d: 'Bir Ar-Ge kampında geliştirdiğim; öğrenciler, mezunlar ve üniversite yönetimi için bir topluluk platformu: etkinlikler, kariyer tavsiyeleri ve not paylaşımı.',
     s2_d: 'Hafif roman okuma uygulaması LNReader için Türkçe kaynaklar.',
@@ -438,11 +382,10 @@
   document.querySelectorAll('[data-i18n]').forEach(function (el) { el.dataset.en = el.textContent; });
   document.querySelectorAll('[data-i18n-html]').forEach(function (el) { el.dataset.enHtml = el.innerHTML; });
 
-  // Kinmichi screenshots come from the Kinmichi site itself, in the current language and theme.
+  // App screenshots: "{lang}" in an address becomes the current language.
   function paintShots() {
-    var base = '/kinmichi/img/' + lang() + '/', dark = theme() === 'dark';
-    document.querySelectorAll('.k-img').forEach(function (img) {
-      var src = base + (dark ? img.dataset.dark : img.dataset.light) + '.webp';
+    document.querySelectorAll('img[data-src]').forEach(function (img) {
+      var src = img.dataset.src.replace('{lang}', lang());
       if (img.getAttribute('src') !== src) img.setAttribute('src', src);
     });
   }
@@ -521,43 +464,26 @@
   }
   externalLinks();
 
-  // Gallery arrows.
-  (function () {
-    var g = document.getElementById('gallery'), prev = document.getElementById('galPrev'), next = document.getElementById('galNext');
-    var step = function () { var s = g.querySelector('.shot'); return s ? s.getBoundingClientRect().width + 20 : 300; };
-    var update = function () {
-      prev.disabled = g.scrollLeft <= 4;
-      next.disabled = g.scrollLeft + g.clientWidth >= g.scrollWidth - 4;
-    };
-    var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var go = function (dx) {
-      var start = g.scrollLeft;
-      g.scrollBy({ left: dx, behavior: reduce ? 'auto' : 'smooth' });
-      // Some browsers ignore smooth scrolling on this container; jump instead if nothing moved.
-      setTimeout(function () { if (Math.abs(g.scrollLeft - start) < 2) g.scrollLeft = start + dx; update(); }, 350);
-      setTimeout(update, 800);
-    };
-    prev.addEventListener('click', function () { go(-step()); });
-    next.addEventListener('click', function () { go(step()); });
-    g.addEventListener('scroll', update, { passive: true }); addEventListener('resize', update); update();
-  })();
-
-  // One-click download: point the button at the newest phone APK. If GitHub can't be reached it still opens the release page.
-  (function () {
-    var btn = document.getElementById('apkBtn'), KEY = 'kinmichi-apk';
-    var use = function (u) { btn.href = u; btn.removeAttribute('target'); btn.dataset.direct = '1'; };
-    var ok = function (u) { return /^https:\/\/github\.com\/sametackgz41\/kinmichi\/releases\/download\/.+\.apk$/.test(u || ''); };
-    try { var saved = sessionStorage.getItem(KEY); if (ok(saved)) { use(saved); return; } } catch (e) {}
-    var load = function () {
-      fetch('https://api.github.com/repos/sametackgz41/kinmichi/releases/latest').then(function (r) { if (!r.ok) throw r.status; return r.json(); }).then(function (rel) {
-        var a = (rel.assets || []).filter(function (x) { return ok(x.browser_download_url) && !/wear/i.test(x.name); })[0];
-        if (a) { use(a.browser_download_url); try { sessionStorage.setItem(KEY, a.browser_download_url); } catch (e) {} }
-      }).catch(function () {});
-    };
-    if (!('IntersectionObserver' in window)) { load(); return; }
-    var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { io.disconnect(); load(); } }, { rootMargin: '600px' });
-    io.observe(btn);
-  })();
+  // One-click download: a link to one of my "latest release" pages on GitHub is pointed straight at the newest phone APK.
+  // If GitHub can't be reached it still opens the release page.
+  function directDownloads() {
+    document.querySelectorAll('a[href^="https://github.com/sametackgz41/"][href$="/releases/latest"]').forEach(function (a) {
+      var repo = a.getAttribute('href').split('/')[4], key = 'apk-' + repo, base = 'https://github.com/sametackgz41/' + repo + '/releases/download/';
+      var ok = function (u) { return typeof u === 'string' && u.indexOf(base) === 0 && /\.apk$/.test(u); };
+      var use = function (u) { a.href = u; a.removeAttribute('target'); a.dataset.direct = '1'; };
+      var saved = null; try { saved = sessionStorage.getItem(key); } catch (e) {}
+      if (ok(saved)) { use(saved); return; }
+      var load = function () {
+        fetch('https://api.github.com/repos/sametackgz41/' + repo + '/releases/latest').then(function (r) { if (!r.ok) throw r.status; return r.json(); }).then(function (rel) {
+          var f = (rel.assets || []).filter(function (x) { return ok(x.browser_download_url) && !/wear/i.test(x.name); })[0];
+          if (f) { use(f.browser_download_url); try { sessionStorage.setItem(key, f.browser_download_url); } catch (e) {} }
+        }).catch(function () {});
+      };
+      if (!('IntersectionObserver' in window)) { load(); return; }
+      var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { io.disconnect(); load(); } }, { rootMargin: '600px' });
+      io.observe(a);
+    });
+  }
 
   applyLang();
 
@@ -581,8 +507,34 @@
       return fetch('content/' + name + '.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw r.status; return r.json(); });
     };
 
+    var LABELS = {};   // English button and status labels as written in the page, for when texts.json can't be loaded
+    ['st_live', 'st_soon', 'btn_download', 'btn_site', 'btn_source'].forEach(function (k) {
+      var el = document.querySelector('[data-i18n="' + k + '"]'); LABELS[k] = { en: el ? el.dataset.en : '', tr: I18N_TR[k] };
+    });
+
     function texts(d) {
       Object.keys(d).forEach(function (g) { Object.keys(d[g] || {}).forEach(function (k) { setKey(k, d[g][k]); }); });
+    }
+
+    function apps(d) {
+      var list = (d && d.apps) || [];
+      if (!list.length) return;
+      document.getElementById('appGrid').innerHTML = list.map(function (a, i) {
+        var site = url(a.site_url), dl = url(a.download_url), src = url(a.source_url), st = a.status === 'live' ? 'live' : 'soon';
+        var shots = [a.image, a.image2].map(url).filter(Boolean).map(function (u) { return '<img data-src="' + u + '" alt="" loading="lazy">'; }).join('');
+        var main = site || src;   // the whole card opens this address
+        return '<article class="app" data-index="' + i + '">' + (shots ? '<div class="phones">' + shots + '</div>' : '')
+          + '<div class="top"><h3>' + (main ? '<a class="go" href="' + main + '">' : '') + '<span data-edit="name">' + esc(a.name) + '</span>' + (main ? '</a>' : '')
+          + '</h3><span class="status ' + st + '" data-i18n="st_' + st + '"></span></div>'
+          + '<p data-i18n="app_' + i + '_d"></p><p class="tech"><span data-edit="tech">' + esc(a.tech) + '</span></p><div class="btns">'
+          + (dl ? '<a class="btn main" href="' + dl + '"><i class="fa-solid fa-download"></i><span data-i18n="btn_download"></span></a>' : '')
+          + (site ? '<a class="btn" href="' + site + '"><span data-i18n="btn_site"></span></a>' : '')
+          + (src ? '<a class="btn" href="' + src + '"><i class="fa-brands fa-github"></i><span data-i18n="btn_source"></span></a>' : '')
+          + '</div></article>';
+      }).join('');
+      list.forEach(function (a, i) { setKey('app_' + i + '_d', a.description); });
+      // Buttons and status labels were just redrawn, so give them their texts back.
+      ['st_live', 'st_soon', 'btn_download', 'btn_site', 'btn_source'].forEach(function (k) { setKey(k, SITE.refs[k] || LABELS[k]); });
     }
 
     function projects(d) {
@@ -631,11 +583,11 @@
 
     var show = function () { root.classList.add('ready'); };
     setTimeout(show, 1200);   // never keep the texts hidden for long if the files are slow
-    var renderers = { texts: texts, projects: projects, toolkit: toolkit, contact: contact, settings: settings };
+    var renderers = { texts: texts, apps: apps, projects: projects, toolkit: toolkit, contact: contact, settings: settings };
     SITE.setKey = setKey; SITE.md = md; SITE.plain = plain;
     SITE.render = function (name) {   // re-draws one content file (or all) from SITE.data
       (name ? [name] : Object.keys(renderers)).forEach(function (n) { if (SITE.data[n]) renderers[n](SITE.data[n]); });
-      applyLang(); externalLinks();
+      applyLang(); externalLinks(); directDownloads();
       if (SITE.onRender) SITE.onRender();
     };
     var safe = function (name) {
@@ -643,7 +595,7 @@
         .catch(function (e) { console.warn('content', e); });
     };
     Promise.all(Object.keys(renderers).map(safe))
-      .then(function () { applyLang(); externalLinks(); show(); });
+      .then(function () { applyLang(); externalLinks(); directDownloads(); show(); });
 
     // Live editing: abdulsametacikgoz.com/?edit opens the editor (saving needs the owner's GitHub sign-in).
     if (/[?&]edit\b/.test(location.search)) {
